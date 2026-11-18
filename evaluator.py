@@ -5,15 +5,18 @@ Card encoding: a card is an int 0..51.
     rank = card // 4   (0 = deuce, 1 = trey, ..., 8 = ten, 9 = J, 10 = Q, 11 = K, 12 = A)
     suit = card % 4
 
-Project rule: A-2-3-4-5 COUNTS as a straight (the "wheel"). Because of that,
-the lowball ranking is EXACTLY the standard high ranking turned upside down:
-a 5-card hand is good for low if and only if it is bad for high.
-(Standard casino deuce-to-seven does NOT count A-2-3-4-5 as a straight;
-this project deliberately uses the variant so the reversal has no exceptions.)
+Two rankings:
+  HIGH poker (standard): A-2-3-4-5 is a straight (the "wheel"; the ace plays low).
+  LOWBALL (casino deuce-to-seven): aces are ALWAYS high, so A-5-4-3-2 is NOT a
+  straight; it is just "ace-high, no pair". Otherwise the lowball ranking is the
+  high ranking turned upside down (pairs, straights and flushes all hurt you).
 
-What is NOT a simple reversal: from 7 cards, the high player keeps the BEST
-of the 21 five-card combinations, while the low player keeps the WORST (by
-high ranking). Those are usually different 5 cards, so who wins can differ.
+So for lowball we score 5 cards with the high-poker scorer but with wheel=False,
+and the LOWER score is the better low hand.
+
+Also NOT a simple reversal: from 7 cards, the high player keeps the BEST of the
+21 five-card combinations, while the low player keeps the WORST (by high
+ranking). Those are usually different 5 cards, so who wins can differ.
 """
 from itertools import combinations
 
@@ -36,9 +39,11 @@ def cards(text):
     return [card(t) for t in text.split()]
 
 
-def high_rank5(hand):
+def high_rank5(hand, wheel=True):
     """
     Score exactly 5 cards under standard HIGH poker.
+    wheel=True  -> A-5-4-3-2 counts as a straight (normal high poker).
+    wheel=False -> it does not (aces always high, as in deuce-to-seven).
     Returns a tuple; a BIGGER tuple is a BETTER high hand.
     Python compares tuples left to right, so the category is compared first,
     then the tie-breaking ranks.
@@ -58,7 +63,7 @@ def high_rank5(hand):
     if len(counts) == 5:
         if ranks[0] - ranks[4] == 4:          # five consecutive ranks
             is_straight, straight_top = True, ranks[0]
-        elif ranks == [12, 3, 2, 1, 0]:       # A-5-4-3-2: the wheel, ace plays low
+        elif wheel and ranks == [12, 3, 2, 1, 0]:   # A-5-4-3-2, ace playing low
             is_straight, straight_top = True, 3   # its top card is the 5
 
     if is_straight and is_flush:
@@ -88,9 +93,9 @@ def high_value(seven):
 def low_value(seven):
     """
     Lowball hand from 7 cards = the MIN (by high ranking) over the 21 combinations.
-    A SMALLER value is a BETTER low hand.
+    Aces are always high (wheel=False). A SMALLER value is a BETTER low hand.
     """
-    return min(high_rank5(c) for c in combinations(seven, 5))
+    return min(high_rank5(c, wheel=False) for c in combinations(seven, 5))
 
 
 def low_winner(hole1, hole2, board):
