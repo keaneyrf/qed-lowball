@@ -2,7 +2,7 @@
 
 Keaney Robinson-Foley, Kaleidoscopes of Advanced Math (KAM). Class project (not entering the QED
 competition; using its paper guidelines: ~10 pages incl. bibliography and figures).
-**Rough draft of the whole paper due 2026-11-18 (night).**
+**Rough draft of the whole paper due Thursday 2026-11-19 (night).**
 
 ## Research question
 What does a game-theory-optimal (Nash equilibrium) strategy look like in heads-up fixed-limit

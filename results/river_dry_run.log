@@ -1,0 +1,91 @@
+[dry/low] 1081 hands per player, 6 betting spots, 6486 information sets (setup 0.1s)
+[dry/low] iter       1  P1 value +0.2500  exploitability 4.46584 (22.329% of pot)  (0s)
+[dry/low] iter       2  P1 value -0.0189  exploitability 2.62559 (13.128% of pot)  (0s)
+[dry/low] iter       3  P1 value +0.1645  exploitability 2.09869 (10.493% of pot)  (0s)
+[dry/low] iter       4  P1 value +0.1826  exploitability 1.69161 (8.458% of pot)  (0s)
+[dry/low] iter       6  P1 value +0.0083  exploitability 1.20077 (6.004% of pot)  (0s)
+[dry/low] iter       7  P1 value -0.0538  exploitability 1.05305 (5.265% of pot)  (0s)
+[dry/low] iter      10  P1 value -0.1324  exploitability 0.75737 (3.787% of pot)  (0s)
+[dry/low] iter      13  P1 value -0.1591  exploitability 0.61748 (3.087% of pot)  (0s)
+[dry/low] iter      18  P1 value -0.2188  exploitability 0.45123 (2.256% of pot)  (0s)
+[dry/low] iter      24  P1 value -0.2430  exploitability 0.34693 (1.735% of pot)  (0s)
+[dry/low] iter      32  P1 value -0.2785  exploitability 0.27988 (1.399% of pot)  (0s)
+[dry/low] iter      42  P1 value -0.2869  exploitability 0.21792 (1.090% of pot)  (0s)
+[dry/low] iter      56  P1 value -0.2914  exploitability 0.16841 (0.842% of pot)  (0s)
+[dry/low] iter      75  P1 value -0.2927  exploitability 0.12950 (0.647% of pot)  (0s)
+[dry/low] iter     100  P1 value -0.2916  exploitability 0.10804 (0.540% of pot)  (0s)
+[dry/low] iter     133  P1 value -0.2920  exploitability 0.09006 (0.450% of pot)  (1s)
+[dry/low] iter     178  P1 value -0.2902  exploitability 0.08218 (0.411% of pot)  (1s)
+[dry/low] iter     237  P1 value -0.2910  exploitability 0.06375 (0.319% of pot)  (1s)
+[dry/low] iter     316  P1 value -0.2940  exploitability 0.05203 (0.260% of pot)  (1s)
+[dry/low] iter     422  P1 value -0.2921  exploitability 0.04756 (0.238% of pot)  (2s)
+[dry/low] iter     562  P1 value -0.2924  exploitability 0.03855 (0.193% of pot)  (2s)
+[dry/low] iter     750  P1 value -0.2933  exploitability 0.02997 (0.150% of pot)  (3s)
+[dry/low] iter    1000  P1 value -0.2926  exploitability 0.02553 (0.128% of pot)  (4s)
+[dry/low] iter    1334  P1 value -0.2931  exploitability 0.02251 (0.113% of pot)  (5s)
+[dry/low] iter    1778  P1 value -0.2934  exploitability 0.01802 (0.090% of pot)  (7s)
+[dry/low] iter    2371  P1 value -0.2926  exploitability 0.01511 (0.076% of pot)  (9s)
+[dry/low] iter    3162  P1 value -0.2928  exploitability 0.01262 (0.063% of pot)  (12s)
+[dry/low] iter    4217  P1 value -0.2927  exploitability 0.01071 (0.054% of pot)  (16s)
+[dry/low] iter    5623  P1 value -0.2929  exploitability 0.00893 (0.045% of pot)  (21s)
+[dry/low] iter    7499  P1 value -0.2930  exploitability 0.00791 (0.040% of pot)  (27s)
+[dry/low] iter   10000  P1 value -0.2931  exploitability 0.00614 (0.031% of pot)  (36s)
+[dry/low] iter   13335  P1 value -0.2931  exploitability 0.00556 (0.028% of pot)  (48s)
+[dry/low] iter   17783  P1 value -0.2931  exploitability 0.00470 (0.024% of pot)  (64s)
+[dry/low] iter   20000  P1 value -0.2932  exploitability 0.00441 (0.022% of pot)  (72s)
+  Strategy by hand-strength decile (worst 10% ... best 10%), rule = low:
+    P1 opens                         b: 0.36 0.21 0.00 0.00 0.02 0.45 0.82 0.86 0.30 0.79
+    P2 after check                   b: 0.56 0.33 0.00 0.00 0.25 0.75 1.00 1.00 1.00 1.00
+    P2 facing bet                    c: 0.00 0.29 0.70 0.77 0.88 0.96 1.00 0.91 0.00 0.00
+    P2 facing bet                    r: 0.00 0.03 0.07 0.06 0.06 0.04 0.00 0.09 1.00 1.00
+    P1 facing bet (after checking)   c: 0.00 0.29 0.73 0.80 0.94 0.95 0.77 0.34 0.00 0.05
+    P1 facing bet (after checking)   r: 0.00 0.02 0.05 0.04 0.02 0.05 0.23 0.66 1.00 0.90
+    P1 facing raise                  c: 0.00 0.38 0.90 0.90 0.38 0.36 0.70 0.94 1.00 1.00
+    P2 facing check-raise            c: 0.00 0.39 0.93 0.94 0.72 0.74 0.78 0.86 1.00 1.00
+  Saved figures/river_dry_low_strategy.png
+[dry/high] 1081 hands per player, 6 betting spots, 6486 information sets (setup 0.1s)
+[dry/high] iter       1  P1 value +0.2500  exploitability 4.46594 (22.330% of pot)  (0s)
+[dry/high] iter       2  P1 value -0.0239  exploitability 2.57889 (12.894% of pot)  (0s)
+[dry/high] iter       3  P1 value +0.0903  exploitability 2.03548 (10.177% of pot)  (0s)
+[dry/high] iter       4  P1 value +0.1234  exploitability 1.63132 (8.157% of pot)  (0s)
+[dry/high] iter       6  P1 value -0.0090  exploitability 1.12310 (5.616% of pot)  (0s)
+[dry/high] iter       7  P1 value -0.0469  exploitability 0.99099 (4.955% of pot)  (0s)
+[dry/high] iter      10  P1 value -0.1040  exploitability 0.73447 (3.672% of pot)  (0s)
+[dry/high] iter      13  P1 value -0.1646  exploitability 0.57929 (2.896% of pot)  (0s)
+[dry/high] iter      18  P1 value -0.2181  exploitability 0.43533 (2.177% of pot)  (0s)
+[dry/high] iter      24  P1 value -0.2363  exploitability 0.33649 (1.682% of pot)  (0s)
+[dry/high] iter      32  P1 value -0.2753  exploitability 0.26191 (1.310% of pot)  (0s)
+[dry/high] iter      42  P1 value -0.2905  exploitability 0.20120 (1.006% of pot)  (0s)
+[dry/high] iter      56  P1 value -0.2992  exploitability 0.15506 (0.775% of pot)  (0s)
+[dry/high] iter      75  P1 value -0.3066  exploitability 0.11987 (0.599% of pot)  (0s)
+[dry/high] iter     100  P1 value -0.3100  exploitability 0.10814 (0.541% of pot)  (0s)
+[dry/high] iter     133  P1 value -0.3082  exploitability 0.08250 (0.412% of pot)  (1s)
+[dry/high] iter     178  P1 value -0.3167  exploitability 0.06885 (0.344% of pot)  (1s)
+[dry/high] iter     237  P1 value -0.3209  exploitability 0.05605 (0.280% of pot)  (1s)
+[dry/high] iter     316  P1 value -0.3188  exploitability 0.04449 (0.222% of pot)  (1s)
+[dry/high] iter     422  P1 value -0.3245  exploitability 0.03989 (0.199% of pot)  (2s)
+[dry/high] iter     562  P1 value -0.3222  exploitability 0.03088 (0.154% of pot)  (2s)
+[dry/high] iter     750  P1 value -0.3235  exploitability 0.02493 (0.125% of pot)  (3s)
+[dry/high] iter    1000  P1 value -0.3232  exploitability 0.02070 (0.104% of pot)  (4s)
+[dry/high] iter    1334  P1 value -0.3238  exploitability 0.01733 (0.087% of pot)  (5s)
+[dry/high] iter    1778  P1 value -0.3235  exploitability 0.01443 (0.072% of pot)  (7s)
+[dry/high] iter    2371  P1 value -0.3232  exploitability 0.01189 (0.059% of pot)  (9s)
+[dry/high] iter    3162  P1 value -0.3231  exploitability 0.00963 (0.048% of pot)  (12s)
+[dry/high] iter    4217  P1 value -0.3233  exploitability 0.00857 (0.043% of pot)  (16s)
+[dry/high] iter    5623  P1 value -0.3233  exploitability 0.00666 (0.033% of pot)  (21s)
+[dry/high] iter    7499  P1 value -0.3231  exploitability 0.00546 (0.027% of pot)  (27s)
+[dry/high] iter   10000  P1 value -0.3231  exploitability 0.00460 (0.023% of pot)  (36s)
+[dry/high] iter   13335  P1 value -0.3230  exploitability 0.00387 (0.019% of pot)  (49s)
+[dry/high] iter   17783  P1 value -0.3229  exploitability 0.00309 (0.015% of pot)  (65s)
+[dry/high] iter   20000  P1 value -0.3229  exploitability 0.00281 (0.014% of pot)  (73s)
+  Strategy by hand-strength decile (worst 10% ... best 10%), rule = high:
+    P1 opens                         b: 0.58 0.02 0.00 0.00 0.04 0.60 0.63 0.80 0.45 0.84
+    P2 after check                   b: 0.91 0.02 0.00 0.00 0.21 1.00 1.00 1.00 1.00 1.00
+    P2 facing bet                    c: 0.00 0.38 0.81 0.79 0.89 0.99 1.00 0.70 0.00 0.00
+    P2 facing bet                    r: 0.00 0.01 0.06 0.10 0.10 0.00 0.00 0.30 1.00 1.00
+    P1 facing bet (after checking)   c: 0.00 0.22 0.79 0.82 0.97 0.99 0.97 0.15 0.00 0.17
+    P1 facing bet (after checking)   r: 0.00 0.00 0.03 0.04 0.03 0.01 0.03 0.84 1.00 0.67
+    P1 facing raise                  c: 0.00 0.34 0.90 0.90 0.30 0.47 0.53 0.96 1.00 1.00
+    P2 facing check-raise            c: 0.00 0.62 0.92 0.92 0.70 0.73 0.76 0.95 1.00 1.00
+  Saved figures/river_dry_high_strategy.png
+Saved figures/river_dry_exploitability.png
