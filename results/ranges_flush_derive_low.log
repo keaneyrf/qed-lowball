@@ -1,0 +1,3 @@
+[flush/low] board 2h 6h 8h Jc 3d, line cc/cc/cc/, river pot 4: saved results/ranges_flush_solver_low.npz (info sets never visited in training: 0)
+  P1 = big blind  : effective size 723.5 hands; most likely: 5sJd 1.00, 5hJs 1.00, 5dJh 1.00, 5cJh 1.00, 5sJh 1.00, 5dJs 1.00, 5hJd 1.00, 5cJs 1.00, 5cJd 1.00, 4hQs 1.00
+  P2 = small blind: effective size 328.6 hands; most likely: 6s7s 1.00, 6d7d 1.00, 7d8c 1.00, 6c7c 1.00, 7h8c 1.00, 7h8d 1.00, 7c8d 1.00, 7d8s 1.00, 7s8c 1.00, 7h8s 1.00

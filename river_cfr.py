@@ -40,7 +40,13 @@ import numpy as np
 
 from evaluator import cards, low_value, high_value, RANKS, SUITS
 
-DEFAULT_BOARDS = {"dry": "2c 4d 7s 9h Kc", "wet": "3s 4s 5d 8s Qh"}
+DEFAULT_BOARDS = {
+    "dry": "2c 4d 7s 9h Kc",        # few straights/flushes possible
+    "wet": "3s 4s 5d 8s Qh",        # many low cards: straights and a spade flush possible
+    "paired": "5c 5h 9d Js 2c",     # a pair on the board
+    "broadway": "Th Jd Qc Ks 8h",   # all high cards: bad for lowball, straight on board for high
+    "flush": "2h 6h 8h Jc 3d",      # three hearts: flushes possible
+}
 
 
 def card_str(c):
@@ -385,6 +391,8 @@ def run(board, name, rule, iters, pot, bet, max_bets, ranges="uniform"):
     game = RiverGame(board, rule, pot, bet, max_bets, ranges, weights)
     if ranges != "uniform":
         name = f"{name}_{ranges}"
+    if max_bets != 2:
+        name = f"{name}_cap{max_bets}"
     solver = RiverCFR(game)
     print(f"[{name}/{rule}] effective range sizes P1 {game.w0.sum():.0f}, P2 {game.w1.sum():.0f} of {game.n} hands, {len(solver.regret)} betting spots, "
           f"{game.n * len(solver.regret)} information sets (setup {time.time() - t0:.1f}s)")
@@ -434,6 +442,8 @@ def main():
     histories = {r: run(board, args.name, r, args.iters, args.pot, args.bet, args.max_bets, args.ranges)
                  for r in rules}
     tag = args.name if args.ranges == "uniform" else f"{args.name}_{args.ranges}"
+    if args.max_bets != 2:
+        tag = f"{tag}_cap{args.max_bets}"
     plot_convergence(histories, tag, board)
 
 

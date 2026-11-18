@@ -1,0 +1,3 @@
+[paired/high] board 5c 5h 9d Js 2c, line rrc/rc/rc/, river pot 24: saved results/ranges_paired_solver_high.npz (info sets never visited in training: 0)
+  P1 = big blind  : effective size 261.1 hands; most likely: TcTh 1.00, TdTh 1.00, TcTd 1.00, TdTs 1.00, TcTs 1.00, ThTs 1.00, 8c8h 1.00, 9cAs 1.00, 9hAd 1.00, 9cAh 1.00
+  P2 = small blind: effective size 327.8 hands; most likely: 6d6h 1.00, 6c6s 1.00, 6c6d 1.00, 6c6h 1.00, 6h6s 0.99, 6d6s 0.99, 6dAh 0.98, 6cAs 0.98, 6sAd 0.98, 6cAd 0.98

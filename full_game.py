@@ -245,12 +245,13 @@ def main():
     ap.add_argument("--samples", type=int, default=128)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--save-every", type=float, default=15, help="minutes between checkpoints")
+    ap.add_argument("--tag", default="", help="suffix for output files, e.g. seed1")
     args = ap.parse_args()
     budget = args.hours * 3600 + args.minutes * 60 or 120
 
     solver = FullGameMCCFR(args.rule, args.buckets, args.samples, args.seed)
     os.makedirs("results", exist_ok=True)
-    path = f"results/full_{args.rule}_policy.pkl"
+    path = f"results/full_{args.rule}{'_' + args.tag if args.tag else ''}_policy.pkl"
     print(f"[{args.rule}] buckets={args.buckets}, samples={args.samples}, running {budget / 3600:.2f} h")
     start = last = time.time()
     prev = None

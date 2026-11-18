@@ -1,0 +1,95 @@
+[flush_solver_cap4/low] effective range sizes P1 724, P2 329 of 1081 hands, 10 betting spots, 10810 information sets (setup 0.6s)
+[flush_solver_cap4/low] iter       1  P1 value -1.2741  exploitability 3.01795 (75.449% of pot)  (0s)
+[flush_solver_cap4/low] iter       2  P1 value -1.4235  exploitability 1.84593 (46.148% of pot)  (0s)
+[flush_solver_cap4/low] iter       3  P1 value -1.2112  exploitability 1.44323 (36.081% of pot)  (1s)
+[flush_solver_cap4/low] iter       4  P1 value -1.0456  exploitability 1.17991 (29.498% of pot)  (1s)
+[flush_solver_cap4/low] iter       6  P1 value -0.8410  exploitability 0.78746 (19.687% of pot)  (1s)
+[flush_solver_cap4/low] iter       7  P1 value -0.8154  exploitability 0.67671 (16.918% of pot)  (1s)
+[flush_solver_cap4/low] iter      10  P1 value -0.8029  exploitability 0.48712 (12.178% of pot)  (1s)
+[flush_solver_cap4/low] iter      13  P1 value -0.8005  exploitability 0.38447 (9.612% of pot)  (2s)
+[flush_solver_cap4/low] iter      18  P1 value -0.8029  exploitability 0.27453 (6.863% of pot)  (2s)
+[flush_solver_cap4/low] iter      24  P1 value -0.8151  exploitability 0.21234 (5.308% of pot)  (3s)
+[flush_solver_cap4/low] iter      32  P1 value -0.8117  exploitability 0.20928 (5.232% of pot)  (3s)
+[flush_solver_cap4/low] iter      42  P1 value -0.8307  exploitability 0.15607 (3.902% of pot)  (4s)
+[flush_solver_cap4/low] iter      56  P1 value -0.8127  exploitability 0.12415 (3.104% of pot)  (5s)
+[flush_solver_cap4/low] iter      75  P1 value -0.8113  exploitability 0.09295 (2.324% of pot)  (6s)
+[flush_solver_cap4/low] iter     100  P1 value -0.8187  exploitability 0.07902 (1.976% of pot)  (8s)
+[flush_solver_cap4/low] iter     133  P1 value -0.8247  exploitability 0.06229 (1.557% of pot)  (10s)
+[flush_solver_cap4/low] iter     178  P1 value -0.8283  exploitability 0.04874 (1.219% of pot)  (13s)
+[flush_solver_cap4/low] iter     237  P1 value -0.8334  exploitability 0.03903 (0.976% of pot)  (17s)
+[flush_solver_cap4/low] iter     316  P1 value -0.8353  exploitability 0.03136 (0.784% of pot)  (21s)
+[flush_solver_cap4/low] iter     422  P1 value -0.8372  exploitability 0.02472 (0.618% of pot)  (28s)
+[flush_solver_cap4/low] iter     562  P1 value -0.8369  exploitability 0.01910 (0.477% of pot)  (37s)
+[flush_solver_cap4/low] iter     750  P1 value -0.8378  exploitability 0.01634 (0.408% of pot)  (48s)
+[flush_solver_cap4/low] iter    1000  P1 value -0.8389  exploitability 0.01343 (0.336% of pot)  (64s)
+[flush_solver_cap4/low] iter    1334  P1 value -0.8389  exploitability 0.01082 (0.271% of pot)  (84s)
+[flush_solver_cap4/low] iter    1778  P1 value -0.8391  exploitability 0.00884 (0.221% of pot)  (111s)
+[flush_solver_cap4/low] iter    2371  P1 value -0.8395  exploitability 0.00714 (0.179% of pot)  (147s)
+[flush_solver_cap4/low] iter    3162  P1 value -0.8397  exploitability 0.00592 (0.148% of pot)  (195s)
+[flush_solver_cap4/low] iter    4217  P1 value -0.8401  exploitability 0.00485 (0.121% of pot)  (222s)
+[flush_solver_cap4/low] iter    5623  P1 value -0.8404  exploitability 0.00381 (0.095% of pot)  (256s)
+[flush_solver_cap4/low] iter    7499  P1 value -0.8405  exploitability 0.00331 (0.083% of pot)  (302s)
+[flush_solver_cap4/low] iter   10000  P1 value -0.8407  exploitability 0.00281 (0.070% of pot)  (362s)
+[flush_solver_cap4/low] iter   13335  P1 value -0.8409  exploitability 0.00228 (0.057% of pot)  (478s)
+[flush_solver_cap4/low] iter   17783  P1 value -0.8409  exploitability 0.00189 (0.047% of pot)  (667s)
+[flush_solver_cap4/low] iter   20000  P1 value -0.8409  exploitability 0.00175 (0.044% of pot)  (761s)
+  Strategy by hand-strength decile (worst 10% ... best 10%), rule = low:
+    P1 opens                         b: 0.07 0.10 0.21 0.16 0.07 0.00 0.00 0.02 0.39 0.81
+    P2 after check                   b: 0.99 0.13 0.10 0.00 0.00 0.13 0.13 0.16 1.00 1.00
+    P2 facing bet                    c: 0.00 0.28 0.28 0.16 0.19 0.52 0.81 0.74 0.96 0.92
+    P2 facing bet                    r: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.01 0.04 0.08
+    P1 facing bet (after checking)   c: 0.00 0.00 0.00 0.00 0.00 0.00 0.07 0.14 0.88 0.75
+    P1 facing bet (after checking)   r: 0.00 0.00 0.00 0.00 0.00 0.00 0.02 0.02 0.01 0.25
+    P1 facing raise                  c: 0.00 0.00 0.00 0.49 0.99 0.99 0.99 0.99 0.99 0.96
+    P1 facing raise                  r: 0.00 0.00 0.00 0.01 0.01 0.01 0.01 0.01 0.01 0.04
+    P2 facing check-raise            c: 0.00 0.00 0.00 0.44 0.80 0.90 0.90 0.50 0.52 0.79
+    P2 facing check-raise            r: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.12
+  Saved figures/river_flush_solver_cap4_low_strategy.png
+[flush_solver_cap4/high] effective range sizes P1 300, P2 348 of 1081 hands, 10 betting spots, 10810 information sets (setup 0.6s)
+[flush_solver_cap4/high] iter       1  P1 value +1.7200  exploitability 7.00524 (29.189% of pot)  (0s)
+[flush_solver_cap4/high] iter       2  P1 value +1.4366  exploitability 4.37841 (18.243% of pot)  (0s)
+[flush_solver_cap4/high] iter       3  P1 value +1.5202  exploitability 3.25830 (13.576% of pot)  (0s)
+[flush_solver_cap4/high] iter       4  P1 value +1.8691  exploitability 2.74168 (11.424% of pot)  (0s)
+[flush_solver_cap4/high] iter       6  P1 value +2.4252  exploitability 2.05586 (8.566% of pot)  (1s)
+[flush_solver_cap4/high] iter       7  P1 value +2.4893  exploitability 1.75590 (7.316% of pot)  (1s)
+[flush_solver_cap4/high] iter      10  P1 value +2.4369  exploitability 1.23852 (5.160% of pot)  (1s)
+[flush_solver_cap4/high] iter      13  P1 value +2.3701  exploitability 0.98538 (4.106% of pot)  (1s)
+[flush_solver_cap4/high] iter      18  P1 value +2.2684  exploitability 0.75198 (3.133% of pot)  (2s)
+[flush_solver_cap4/high] iter      24  P1 value +2.1662  exploitability 0.67855 (2.827% of pot)  (2s)
+[flush_solver_cap4/high] iter      32  P1 value +2.0361  exploitability 0.52782 (2.199% of pot)  (3s)
+[flush_solver_cap4/high] iter      42  P1 value +2.0007  exploitability 0.37293 (1.554% of pot)  (3s)
+[flush_solver_cap4/high] iter      56  P1 value +1.9537  exploitability 0.27186 (1.133% of pot)  (4s)
+[flush_solver_cap4/high] iter      75  P1 value +1.9351  exploitability 0.22724 (0.947% of pot)  (5s)
+[flush_solver_cap4/high] iter     100  P1 value +1.9089  exploitability 0.17827 (0.743% of pot)  (6s)
+[flush_solver_cap4/high] iter     133  P1 value +1.9071  exploitability 0.13237 (0.552% of pot)  (8s)
+[flush_solver_cap4/high] iter     178  P1 value +1.8962  exploitability 0.12657 (0.527% of pot)  (11s)
+[flush_solver_cap4/high] iter     237  P1 value +1.8853  exploitability 0.08990 (0.375% of pot)  (15s)
+[flush_solver_cap4/high] iter     316  P1 value +1.8902  exploitability 0.07666 (0.319% of pot)  (20s)
+[flush_solver_cap4/high] iter     422  P1 value +1.8941  exploitability 0.05466 (0.228% of pot)  (26s)
+[flush_solver_cap4/high] iter     562  P1 value +1.8916  exploitability 0.04925 (0.205% of pot)  (34s)
+[flush_solver_cap4/high] iter     750  P1 value +1.8933  exploitability 0.03863 (0.161% of pot)  (46s)
+[flush_solver_cap4/high] iter    1000  P1 value +1.8918  exploitability 0.02653 (0.111% of pot)  (61s)
+[flush_solver_cap4/high] iter    1334  P1 value +1.8918  exploitability 0.02315 (0.096% of pot)  (81s)
+[flush_solver_cap4/high] iter    1778  P1 value +1.8916  exploitability 0.01871 (0.078% of pot)  (108s)
+[flush_solver_cap4/high] iter    2371  P1 value +1.8920  exploitability 0.01441 (0.060% of pot)  (140s)
+[flush_solver_cap4/high] iter    3162  P1 value +1.8919  exploitability 0.01271 (0.053% of pot)  (167s)
+[flush_solver_cap4/high] iter    4217  P1 value +1.8919  exploitability 0.00974 (0.041% of pot)  (204s)
+[flush_solver_cap4/high] iter    5623  P1 value +1.8919  exploitability 0.00789 (0.033% of pot)  (254s)
+[flush_solver_cap4/high] iter    7499  P1 value +1.8916  exploitability 0.00634 (0.026% of pot)  (320s)
+[flush_solver_cap4/high] iter   10000  P1 value +1.8915  exploitability 0.00535 (0.022% of pot)  (382s)
+[flush_solver_cap4/high] iter   13335  P1 value +1.8915  exploitability 0.00420 (0.017% of pot)  (442s)
+[flush_solver_cap4/high] iter   17783  P1 value +1.8913  exploitability 0.00342 (0.014% of pot)  (523s)
+[flush_solver_cap4/high] iter   20000  P1 value +1.8913  exploitability 0.00328 (0.014% of pot)  (561s)
+  Strategy by hand-strength decile (worst 10% ... best 10%), rule = high:
+    P1 opens                         b: 0.54 0.00 0.04 0.00 0.39 1.00 0.98 0.75 0.25 0.44
+    P2 after check                   b: 0.68 0.01 0.00 0.07 0.66 0.62 0.64 0.94 0.82 0.94
+    P2 facing bet                    c: 0.00 0.70 0.47 0.98 1.00 0.99 1.00 1.00 1.00 0.07
+    P2 facing bet                    r: 0.05 0.04 0.01 0.00 0.00 0.00 0.00 0.00 0.00 0.93
+    P1 facing bet (after checking)   c: 0.35 0.66 0.87 0.82 0.67 0.81 0.90 0.19 0.00 0.00
+    P1 facing bet (after checking)   r: 0.02 0.05 0.05 0.06 0.02 0.03 0.10 0.81 1.00 1.00
+    P1 facing raise                  c: 0.00 0.49 0.69 0.96 0.83 0.86 0.86 1.00 0.99 0.00
+    P1 facing raise                  r: 0.00 0.04 0.01 0.03 0.01 0.01 0.00 0.00 0.01 1.00
+    P2 facing check-raise            c: 0.00 0.45 0.83 0.82 0.87 0.91 0.90 0.92 1.00 0.35
+    P2 facing check-raise            r: 0.03 0.02 0.01 0.01 0.00 0.00 0.00 0.00 0.00 0.65
+  Saved figures/river_flush_solver_cap4_high_strategy.png
+Saved figures/river_flush_solver_cap4_exploitability.png

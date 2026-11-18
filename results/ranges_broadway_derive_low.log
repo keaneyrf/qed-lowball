@@ -1,0 +1,3 @@
+[broadway/low] board Th Jd Qc Ks 8h, line cc/cc/cc/, river pot 4: saved results/ranges_broadway_solver_low.npz (info sets never visited in training: 0)
+  P1 = big blind  : effective size 714.4 hands; most likely: QdKc 1.00, QsKc 1.00, QhKd 1.00, QsKh 1.00, QsKd 1.00, QdKh 1.00, TsJc 1.00, TsJh 1.00, TdJh 1.00, TdJc 1.00
+  P2 = small blind: effective size 360.3 hands; most likely: 3hTd 1.00, 3sJh 1.00, 3dJc 1.00, 3sTd 1.00, 3cJs 1.00, 3dTc 1.00, 3hJs 1.00, 3hJc 1.00, 3dJh 1.00, 3cTs 1.00
