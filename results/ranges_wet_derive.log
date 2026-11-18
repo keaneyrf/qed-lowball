@@ -1,0 +1,18 @@
+[low] 44.9% of simulated hands reach the river. Most common lines:
+    cc/cc/cc/         20.0% of all hands,  44.5% of river hands
+    cc/crc/cc/         4.7% of all hands,  10.4% of river hands
+    cc/crc/crc/        3.4% of all hands,   7.5% of river hands
+    crc/cc/cc/         2.2% of all hands,   5.0% of river hands
+    rc/cc/cc/          2.2% of all hands,   4.9% of river hands
+[wet/low] board 3s 4s 5d 8s Qh, line cc/cc/cc/, river pot 4: saved results/ranges_wet_solver_low.npz (info sets never visited in training: 0)
+  P1 = big blind  : effective size 715.0 hands; most likely: 7cKs 1.00, 7sKc 1.00, 9sTs 1.00, 7hTs 1.00, 5c9h 1.00, 7dTh 1.00, 7cTh 1.00, 7cTd 1.00, 7dTc 1.00, 9cAd 1.00
+  P2 = small blind: effective size 293.5 hands; most likely: 4c7d 1.00, 4d7h 1.00, 4c7h 1.00, 4h7d 0.99, 4d7s 0.99, 4c7s 0.99, 4d7c 0.99, 4d9h 0.99, 4d9s 0.99, 4c9h 0.99
+[high] 42.2% of simulated hands reach the river. Most common lines:
+    rrc/rc/rc/         7.5% of all hands,  17.7% of river hands
+    rc/crc/crc/        4.9% of all hands,  11.7% of river hands
+    rc/crrc/rc/        4.5% of all hands,  10.8% of river hands
+    rc/crc/cc/         2.8% of all hands,   6.6% of river hands
+    rrc/rc/crc/        1.9% of all hands,   4.6% of river hands
+[wet/high] board 3s 4s 5d 8s Qh, line rrc/rc/rc/, river pot 24: saved results/ranges_wet_solver_high.npz (info sets never visited in training: 0)
+  P1 = big blind  : effective size 263.9 hands; most likely: AcAd 1.00, 9d9s 1.00, AdAh 1.00, AcAh 1.00, QcQd 1.00, ThTs 1.00, KcKd 1.00, 9c9s 1.00, JhJs 1.00, KdKh 1.00
+  P2 = small blind: effective size 367.3 hands; most likely: 6c6h 1.00, 6c6d 1.00, 6d6h 1.00, 5hQs 0.99, 5sQd 0.99, 5cQs 0.99, 5hQd 0.99, 5sAc 0.99, 5hAd 0.99, 5sQc 0.99

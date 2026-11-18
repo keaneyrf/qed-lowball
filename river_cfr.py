@@ -75,7 +75,7 @@ def realistic_weight(hand, rule):
 
 
 class RiverGame:
-    def __init__(self, board, rule, pot=20, bet=4, max_bets=2, ranges="uniform"):
+    def __init__(self, board, rule, pot=20, bet=4, max_bets=2, ranges="uniform", weights=None):
         self.board = cards(board)
         self.rule, self.pot, self.bet, self.max_bets = rule, pot, bet, max_bets
         self.ranges = ranges
@@ -83,18 +83,21 @@ class RiverGame:
         self.hands = list(combinations(deck, 2))
         n = self.n = len(self.hands)
 
-        # Starting range weights (same for both players).
-        if ranges == "uniform":
-            self.w = np.ones(n)
+        # Starting range weights. w0 = player 1 (big blind), w1 = player 2 (small blind).
+        if weights is not None:                       # e.g. ranges from the full-game solver
+            self.w0, self.w1 = (np.asarray(x, dtype=float) for x in weights)
+        elif ranges == "uniform":
+            self.w0 = self.w1 = np.ones(n)
         else:
-            self.w = np.array([realistic_weight(h, rule) for h in self.hands])
+            self.w0 = self.w1 = np.array([realistic_weight(h, rule) for h in self.hands])
+        self.w = (self.w0 + self.w1) / 2              # combined, for plotting only
 
         # Which pairs of hands can both be dealt (no shared card)?
         onehot = np.zeros((n, 52))
         for i, (a, b) in enumerate(self.hands):
             onehot[i, a] = onehot[i, b] = 1
         self.valid = (onehot @ onehot.T == 0).astype(float)
-        self.total_deals = self.w @ self.valid @ self.w
+        self.total_deals = self.w0 @ self.valid @ self.w1
 
         # Hand strength: a number where BIGGER = BETTER under this rule.
         if rule == "low":
@@ -109,12 +112,13 @@ class RiverGame:
         self.score = score
         self.W = np.sign(score[:, None] - score[None, :]) * self.valid
 
-        # Percentile of each hand's strength among hands IN the range
-        # (0 = worst, 1 = best), for plots. Hands outside the range get NaN.
+        # Percentile of each hand's strength within the (weighted) ranges
+        # (0 = worst, 1 = best), for plots. Hands outside both ranges get NaN.
         self.percentile = np.full(n, np.nan)
         inr = np.where(self.w > 0)[0]
-        ranks = score[inr].argsort().argsort()
-        self.percentile[inr] = ranks / max(len(inr) - 1, 1)
+        order_idx = inr[np.argsort(score[inr], kind="stable")]
+        cum = np.cumsum(self.w[order_idx])
+        self.percentile[order_idx] = (cum - self.w[order_idx] / 2) / cum[-1]
 
     # ------------------------------------------------ betting rules (same as Leduc)
     def legal_actions(self, h):
@@ -213,14 +217,14 @@ class RiverCFR:
 
     def iterate(self):
         self.update_strategies()
-        w = self.g.w                      # starting ranges = starting reach probabilities
-        self.walk("", [self.g.pot / 2] * 2, w, w)
+        g = self.g                        # starting ranges = starting reach probabilities
+        self.walk("", [g.pot / 2] * 2, g.w0, g.w1)
 
     # ------------------------------------------------ measuring
     def game_value(self, policy):
-        w = self.g.w
-        v0, _ = self.walk("", [self.g.pot / 2] * 2, w, w, policy)
-        return (w * v0).sum() / self.g.total_deals
+        g = self.g
+        v0, _ = self.walk("", [g.pot / 2] * 2, g.w0, g.w1, policy)
+        return (g.w0 * v0).sum() / g.total_deals
 
     def best_response_value(self, policy, me):
         """Chips per hand a perfect opponent in seat `me` wins against `policy`."""
@@ -245,7 +249,8 @@ class RiverCFR:
                 return np.max(np.stack(kids), axis=0)   # each hand picks its best action
             return sum(kids)
 
-        return (g.w * br("", [g.pot / 2] * 2, g.w)).sum() / g.total_deals
+        mine, theirs = (g.w0, g.w1) if me == 0 else (g.w1, g.w0)
+        return (mine * br("", [g.pot / 2] * 2, theirs)).sum() / g.total_deals
 
     def exploitability(self, policy):
         return (self.best_response_value(policy, 0) + self.best_response_value(policy, 1)) / 2
@@ -253,19 +258,42 @@ class RiverCFR:
 
 # ---------------------------------------------------------------- reporting
 
+def reach(game, policy, h, seat):
+    """How likely each hand of `seat` is to be held at spot h: starting range
+    times that seat's own action probabilities along the way."""
+    r = (game.w0 if seat == 0 else game.w1).copy()
+    for k, a in enumerate(h):
+        if k % 2 == seat:
+            r = r * policy[h[:k]][:, game.legal_actions(h[:k]).index(a)]
+    return r
+
+
 def summarize(game, policy, bins=10):
-    """Average action frequencies by hand-strength decile at the main betting spots."""
+    """
+    Average action frequencies by hand-strength decile at each betting spot,
+    using the hands the acting player ACTUALLY holds there (reach-weighted).
+    Deciles are within that player's own range at that spot. Spots that are
+    essentially never reached are left out (their strategy is meaningless).
+    """
     rows = {}
-    pct = game.percentile
     for h in policy:
+        p = len(h) % 2
+        own, opp = reach(game, policy, h, p), reach(game, policy, h, 1 - p)
+        start_opp = (game.w1 if p == 0 else game.w0).sum()
+        if own.sum() < 1e-6 or opp.sum() < 1e-3 * start_opp:
+            continue                                     # never reached
+        idx = np.where(own > 0)[0]
+        idx = idx[np.argsort(game.score[idx], kind="stable")]
+        cum = np.cumsum(own[idx])
+        pct = (cum - own[idx] / 2) / cum[-1]             # weighted percentile, 0 = worst
         acts = game.legal_actions(h)
         table = []
         for b in range(bins):
             lo, hi = b / bins, (b + 1) / bins
-            with np.errstate(invalid="ignore"):
-                mask = (pct >= lo) & ((pct < hi) if b < bins - 1 else (pct <= hi))
-            table.append({a: (float(policy[h][mask, i].mean()) if mask.any() else float("nan"))
-                          for i, a in enumerate(acts)})
+            m = (pct >= lo) & ((pct < hi) if b < bins - 1 else (pct <= hi))
+            wt = own[idx][m]
+            table.append({a: (float((policy[h][idx[m], i] * wt).sum() / wt.sum()) if wt.sum() > 0
+                              else float("nan")) for i, a in enumerate(acts)})
         rows[h] = table
     return rows
 
@@ -299,6 +327,10 @@ def plot_strategies(game, policy, rule, name):
               ("kb", "P1 facing a bet after checking", ["c", "r"])]
     names = {"b": "bet", "c": "call", "r": "raise"}
     for ax, (h, title, acts) in zip(axes.flat, panels):
+        if h not in rows:
+            ax.set_title(title + " (never reached)", fontsize=10)
+            ax.set_ylim(-0.03, 1.03)
+            continue
         for a in acts:
             ax.plot(x, [r[a] for r in rows[h]], marker="o", ms=3, label=names[a])
         ax.set_title(title, fontsize=10)
@@ -344,11 +376,17 @@ def plot_convergence(histories, name, board):
 
 def run(board, name, rule, iters, pot, bet, max_bets, ranges="uniform"):
     t0 = time.time()
-    game = RiverGame(board, rule, pot, bet, max_bets, ranges)
+    weights = None
+    if ranges == "solver":
+        d = np.load(f"results/ranges_{name}_solver_{rule}.npz")   # from derive_ranges.py
+        weights = (d["w0"], d["w1"])
+        if "pot" in d:
+            pot = float(d["pot"])                                # pot implied by the line
+    game = RiverGame(board, rule, pot, bet, max_bets, ranges, weights)
     if ranges != "uniform":
         name = f"{name}_{ranges}"
     solver = RiverCFR(game)
-    print(f"[{name}/{rule}] {int((game.w > 0).sum())} of {game.n} hands in range, {len(solver.regret)} betting spots, "
+    print(f"[{name}/{rule}] effective range sizes P1 {game.w0.sum():.0f}, P2 {game.w1.sum():.0f} of {game.n} hands, {len(solver.regret)} betting spots, "
           f"{game.n * len(solver.regret)} information sets (setup {time.time() - t0:.1f}s)")
     checkpoints = {int(round(10 ** (k / 8))) for k in range(0, 8 * 7)} | {iters}
     hist = []
@@ -368,7 +406,7 @@ def run(board, name, rule, iters, pot, bet, max_bets, ranges="uniform"):
     os.makedirs("results", exist_ok=True)
     out = {
         "board": board, "rule": rule, "pot": pot, "bet": bet, "max_bets": max_bets,
-        "iterations": iters, "history": hist, "ranges": ranges, "weights": game.w.tolist(),
+        "iterations": iters, "history": hist, "ranges": ranges, "w0": game.w0.tolist(), "w1": game.w1.tolist(),
         "hands": [card_str(a) + card_str(b) for a, b in game.hands],
         "percentile": game.percentile.tolist(),
         "policy": {h: p.round(4).tolist() for h, p in pol.items()},
@@ -388,7 +426,7 @@ def main():
     ap.add_argument("--pot", type=float, default=20)
     ap.add_argument("--bet", type=float, default=4)
     ap.add_argument("--max-bets", type=int, default=2)
-    ap.add_argument("--ranges", choices=["uniform", "realistic"], default="uniform")
+    ap.add_argument("--ranges", choices=["uniform", "realistic", "solver"], default="uniform")
     args = ap.parse_args()
     board = args.board or DEFAULT_BOARDS[args.name]
     os.makedirs("figures", exist_ok=True)

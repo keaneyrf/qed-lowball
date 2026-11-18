@@ -50,22 +50,35 @@ River subgames, 20k iterations each (~72 s), exploitability ~0.01-0.02% of pot.
 - `river_cfr.py --ranges realistic`: hand-picked ranges (`realistic_weight()`), 542/534 low hands vs
   352/359 high hands in range. Figures: `figures/river_*_realistic_*`.
 
-## Abstracted full-game solver (`full_game.py`) — RUNNING OVERNIGHT
-Started 2026-11-17 22:44 as detached Windows processes (10 h each, lowball + high).
-External-sampling MCCFR; preflop = 169 exact hand classes; flop/turn/river = 10 hand-strength buckets
-(imperfect recall). ~570 iterations/s, ~64k information sets. Checkpoints every 20 min to
-`results/full_{low,high}_policy.pkl`; progress in `results/full_{low,high}_run.log`.
-Lookup tables cached in `cache/tables.npz` (gitignored, rebuilt automatically, ~20 s); verified 0
-mismatches vs `evaluator.py`. Early sanity: lowball SB folds AA/KK/AKs, raises 72o.
+## Abstracted full-game solver (`full_game.py`) — DONE
+Ran 2026-11-17 22:44 → 2026-11-18 08:44 (10 h each). External-sampling MCCFR; preflop = 169 exact
+classes; flop/turn/river = 10 hand-strength buckets (imperfect recall). Lowball 21.9M hands, high
+19.9M; ~65k information sets each; preflop strategy change per 20 min ≈ 0.001 at the end.
+Policies: `results/full_{low,high}_policy.pkl`. Fast lookup table checked:
+0 mismatches vs `evaluator.py`.
+Preflop (SB first action, averaged over all hands): lowball fold 19% / limp 65% / raise 16%;
+high fold 19% / limp 5% / raise 76%. Lowball SB folds AA/KK/AKs, raises 72o ~77%, mostly limps 75o.
 
-TODO next: `derive_ranges.py` — for a fixed board, each of the 1,081 hands' probability of following
-the line SB raise/BB call, then check-bet-call on flop and turn (pot = 20, matches the river solver).
-River ranges differ by seat, so `RiverGame` needs separate w0 (BB) and w1 (SB).
+## Solver-derived river ranges (`derive_ranges.py`)
+Simulates 20k hands with the full-game strategy, takes each game's MOST COMMON line to the river,
+then weights each of the 1,081 hands by the probability of taking its own actions on that line.
+- lowball: `cc/cc/cc/` (limp, check, checked down) = 44.5% of river hands; river pot 4.
+- high: `rrc/rc/rc/` (raise, 3-bet, call; BB bets flop & turn, SB calls) = 17.7%; river pot 24.
+(First attempt used `rc/crc/crc/` for both: rare in lowball, gave ~20-hand ranges; discarded.)
+
+River results with these ranges (20k iterations, exploitability ≤ 0.04% of pot):
+| board | rule | P1 (BB) value | pot |
+|---|---|---|---|
+| dry | low | −0.50 | 4 |
+| dry | high | +2.87 | 24 |
+| wet | low | −0.55 | 4 |
+| wet | high | +1.35 | 24 |
+Figures: `figures/river_{dry,wet}_solver_{low,high}_strategy.png`. Strategy summaries are
+reach-weighted (hands actually held at each spot); unreached spots are omitted.
+Caveat: everything from the full game is for the ABSTRACTED game.
 
 ## Next steps
-1. **Stage 3: river subgames** (numpy, vectorized). Proposed: pot 20, bet 4, bet + one raise,
-   ranges = all 1,081 non-board hands. Board A (dry) 2c 4d 7s 9h Kc; Board B (wet) 3s 4s 5d 8s Qh.
-   Solve under lowball AND high ranking; compare bet/bluff/call/fold.
+1. Stage 3 code + runs are done (see above). Remaining: interpret the strategy plots for the paper.
 2. Stage 4: analysis + proof that no relabeling turns lowball hold'em into regular hold'em.
 3. Paper draft (abstract, intro/history, rules, game theory, methods, results, conclusion, bib).
 
