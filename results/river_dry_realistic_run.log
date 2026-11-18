@@ -1,0 +1,91 @@
+[dry_realistic/low] 542 of 1081 hands in range, 6 betting spots, 6486 information sets (setup 0.1s)
+[dry_realistic/low] iter       1  P1 value +0.2500  exploitability 4.46700 (22.335% of pot)  (0s)
+[dry_realistic/low] iter       2  P1 value +0.0090  exploitability 2.65601 (13.280% of pot)  (0s)
+[dry_realistic/low] iter       3  P1 value +0.1916  exploitability 2.12838 (10.642% of pot)  (0s)
+[dry_realistic/low] iter       4  P1 value +0.2102  exploitability 1.68068 (8.403% of pot)  (0s)
+[dry_realistic/low] iter       6  P1 value +0.0380  exploitability 1.17228 (5.861% of pot)  (0s)
+[dry_realistic/low] iter       7  P1 value -0.0169  exploitability 1.01906 (5.095% of pot)  (0s)
+[dry_realistic/low] iter      10  P1 value -0.1028  exploitability 0.74628 (3.731% of pot)  (0s)
+[dry_realistic/low] iter      13  P1 value -0.1648  exploitability 0.58863 (2.943% of pot)  (0s)
+[dry_realistic/low] iter      18  P1 value -0.2314  exploitability 0.44299 (2.215% of pot)  (0s)
+[dry_realistic/low] iter      24  P1 value -0.2496  exploitability 0.34333 (1.717% of pot)  (0s)
+[dry_realistic/low] iter      32  P1 value -0.2859  exploitability 0.27829 (1.391% of pot)  (0s)
+[dry_realistic/low] iter      42  P1 value -0.2948  exploitability 0.21317 (1.066% of pot)  (0s)
+[dry_realistic/low] iter      56  P1 value -0.2976  exploitability 0.16285 (0.814% of pot)  (0s)
+[dry_realistic/low] iter      75  P1 value -0.2978  exploitability 0.12086 (0.604% of pot)  (0s)
+[dry_realistic/low] iter     100  P1 value -0.2948  exploitability 0.09758 (0.488% of pot)  (0s)
+[dry_realistic/low] iter     133  P1 value -0.2982  exploitability 0.08229 (0.411% of pot)  (1s)
+[dry_realistic/low] iter     178  P1 value -0.3064  exploitability 0.07292 (0.365% of pot)  (1s)
+[dry_realistic/low] iter     237  P1 value -0.3071  exploitability 0.05627 (0.281% of pot)  (1s)
+[dry_realistic/low] iter     316  P1 value -0.3061  exploitability 0.04981 (0.249% of pot)  (1s)
+[dry_realistic/low] iter     422  P1 value -0.3106  exploitability 0.04095 (0.205% of pot)  (2s)
+[dry_realistic/low] iter     562  P1 value -0.3074  exploitability 0.03333 (0.167% of pot)  (2s)
+[dry_realistic/low] iter     750  P1 value -0.3074  exploitability 0.02769 (0.138% of pot)  (3s)
+[dry_realistic/low] iter    1000  P1 value -0.3079  exploitability 0.02307 (0.115% of pot)  (4s)
+[dry_realistic/low] iter    1334  P1 value -0.3090  exploitability 0.02006 (0.100% of pot)  (5s)
+[dry_realistic/low] iter    1778  P1 value -0.3085  exploitability 0.01621 (0.081% of pot)  (6s)
+[dry_realistic/low] iter    2371  P1 value -0.3085  exploitability 0.01383 (0.069% of pot)  (9s)
+[dry_realistic/low] iter    3162  P1 value -0.3087  exploitability 0.01210 (0.061% of pot)  (11s)
+[dry_realistic/low] iter    4217  P1 value -0.3087  exploitability 0.01036 (0.052% of pot)  (16s)
+[dry_realistic/low] iter    5623  P1 value -0.3087  exploitability 0.00893 (0.045% of pot)  (21s)
+[dry_realistic/low] iter    7499  P1 value -0.3087  exploitability 0.00768 (0.038% of pot)  (27s)
+[dry_realistic/low] iter   10000  P1 value -0.3086  exploitability 0.00617 (0.031% of pot)  (36s)
+[dry_realistic/low] iter   13335  P1 value -0.3087  exploitability 0.00518 (0.026% of pot)  (48s)
+[dry_realistic/low] iter   17783  P1 value -0.3087  exploitability 0.00415 (0.021% of pot)  (65s)
+[dry_realistic/low] iter   20000  P1 value -0.3086  exploitability 0.00399 (0.020% of pot)  (73s)
+  Strategy by hand-strength decile (worst 10% ... best 10%), rule = low:
+    P1 opens                         b: 0.53 0.01 0.00 0.00 0.00 0.58 0.78 1.00 0.43 0.56
+    P2 after check                   b: 0.77 0.00 0.00 0.00 0.00 0.72 1.00 1.00 1.00 1.00
+    P2 facing bet                    c: 0.01 0.43 0.73 0.77 0.77 0.94 1.00 0.76 0.20 0.00
+    P2 facing bet                    r: 0.00 0.00 0.08 0.11 0.12 0.03 0.00 0.24 0.80 1.00
+    P1 facing bet (after checking)   c: 0.00 0.27 0.68 0.91 0.89 0.97 0.76 0.22 0.04 0.01
+    P1 facing bet (after checking)   r: 0.00 0.00 0.04 0.06 0.07 0.03 0.23 0.77 0.96 0.98
+    P1 facing raise                  c: 0.00 0.11 0.70 0.89 0.93 0.66 0.62 1.00 0.99 1.00
+    P2 facing check-raise            c: 0.00 0.47 0.92 0.93 0.96 0.78 0.75 0.86 0.97 1.00
+  Saved figures/river_dry_realistic_low_strategy.png
+[dry_realistic/high] 352 of 1081 hands in range, 6 betting spots, 6486 information sets (setup 0.1s)
+[dry_realistic/high] iter       1  P1 value +0.2500  exploitability 4.47018 (22.351% of pot)  (0s)
+[dry_realistic/high] iter       2  P1 value -0.0256  exploitability 2.53849 (12.692% of pot)  (0s)
+[dry_realistic/high] iter       3  P1 value +0.0576  exploitability 1.99446 (9.972% of pot)  (0s)
+[dry_realistic/high] iter       4  P1 value +0.1067  exploitability 1.65981 (8.299% of pot)  (0s)
+[dry_realistic/high] iter       6  P1 value +0.0165  exploitability 1.16279 (5.814% of pot)  (0s)
+[dry_realistic/high] iter       7  P1 value -0.0250  exploitability 1.00442 (5.022% of pot)  (0s)
+[dry_realistic/high] iter      10  P1 value -0.0895  exploitability 0.73093 (3.655% of pot)  (0s)
+[dry_realistic/high] iter      13  P1 value -0.1316  exploitability 0.58141 (2.907% of pot)  (0s)
+[dry_realistic/high] iter      18  P1 value -0.2037  exploitability 0.43400 (2.170% of pot)  (0s)
+[dry_realistic/high] iter      24  P1 value -0.2239  exploitability 0.34329 (1.716% of pot)  (0s)
+[dry_realistic/high] iter      32  P1 value -0.2625  exploitability 0.26540 (1.327% of pot)  (0s)
+[dry_realistic/high] iter      42  P1 value -0.2851  exploitability 0.20906 (1.045% of pot)  (0s)
+[dry_realistic/high] iter      56  P1 value -0.2910  exploitability 0.15729 (0.786% of pot)  (0s)
+[dry_realistic/high] iter      75  P1 value -0.2939  exploitability 0.11833 (0.592% of pot)  (0s)
+[dry_realistic/high] iter     100  P1 value -0.2917  exploitability 0.09827 (0.491% of pot)  (0s)
+[dry_realistic/high] iter     133  P1 value -0.2844  exploitability 0.08634 (0.432% of pot)  (1s)
+[dry_realistic/high] iter     178  P1 value -0.2872  exploitability 0.06973 (0.349% of pot)  (1s)
+[dry_realistic/high] iter     237  P1 value -0.2956  exploitability 0.05405 (0.270% of pot)  (1s)
+[dry_realistic/high] iter     316  P1 value -0.2950  exploitability 0.04451 (0.223% of pot)  (1s)
+[dry_realistic/high] iter     422  P1 value -0.2897  exploitability 0.03548 (0.177% of pot)  (2s)
+[dry_realistic/high] iter     562  P1 value -0.2918  exploitability 0.02678 (0.134% of pot)  (2s)
+[dry_realistic/high] iter     750  P1 value -0.2928  exploitability 0.02259 (0.113% of pot)  (3s)
+[dry_realistic/high] iter    1000  P1 value -0.2932  exploitability 0.01841 (0.092% of pot)  (4s)
+[dry_realistic/high] iter    1334  P1 value -0.2926  exploitability 0.01427 (0.071% of pot)  (5s)
+[dry_realistic/high] iter    1778  P1 value -0.2926  exploitability 0.01145 (0.057% of pot)  (6s)
+[dry_realistic/high] iter    2371  P1 value -0.2929  exploitability 0.00919 (0.046% of pot)  (8s)
+[dry_realistic/high] iter    3162  P1 value -0.2931  exploitability 0.00735 (0.037% of pot)  (11s)
+[dry_realistic/high] iter    4217  P1 value -0.2931  exploitability 0.00614 (0.031% of pot)  (15s)
+[dry_realistic/high] iter    5623  P1 value -0.2933  exploitability 0.00496 (0.025% of pot)  (20s)
+[dry_realistic/high] iter    7499  P1 value -0.2934  exploitability 0.00380 (0.019% of pot)  (27s)
+[dry_realistic/high] iter   10000  P1 value -0.2935  exploitability 0.00316 (0.016% of pot)  (36s)
+[dry_realistic/high] iter   13335  P1 value -0.2935  exploitability 0.00261 (0.013% of pot)  (47s)
+[dry_realistic/high] iter   17783  P1 value -0.2936  exploitability 0.00199 (0.010% of pot)  (63s)
+[dry_realistic/high] iter   20000  P1 value -0.2935  exploitability 0.00197 (0.010% of pot)  (71s)
+  Strategy by hand-strength decile (worst 10% ... best 10%), rule = high:
+    P1 opens                         b: 0.44 0.00 0.05 0.03 0.06 0.20 0.54 1.00 0.77 0.58
+    P2 after check                   b: 0.71 0.00 0.07 0.04 0.26 1.00 1.00 1.00 1.00 1.00
+    P2 facing bet                    c: 0.00 0.50 0.81 0.48 0.98 1.00 1.00 0.87 0.05 0.00
+    P2 facing bet                    r: 0.03 0.12 0.09 0.02 0.00 0.00 0.00 0.13 0.95 1.00
+    P1 facing bet (after checking)   c: 0.00 0.57 0.90 0.51 0.97 1.00 0.69 0.01 0.00 0.05
+    P1 facing bet (after checking)   r: 0.00 0.02 0.04 0.01 0.02 0.00 0.30 0.99 1.00 0.90
+    P1 facing raise                  c: 0.00 0.38 0.65 0.75 0.47 0.21 0.90 0.91 1.00 1.00
+    P2 facing check-raise            c: 0.01 0.65 0.67 0.77 0.88 0.65 0.93 0.98 1.00 1.00
+  Saved figures/river_dry_realistic_high_strategy.png
+Saved figures/river_dry_realistic_exploitability.png

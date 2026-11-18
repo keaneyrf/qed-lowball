@@ -43,6 +43,25 @@ rate J/Q/K): lowball 33%/9%/10%, standard 8%/73%/76%. In lowball P1 slow-plays J
 then check-raises 82%); J is not a lock because the board can pair it (pair loses).
 Treat probabilities < ~5% as noise.
 
+## Stage 3 results (2026-11-17)
+River subgames, 20k iterations each (~72 s), exploitability ~0.01-0.02% of pot.
+- `river_cfr.py --ranges uniform`: low vs high strategies nearly identical once hands are sorted by
+  strength (with uniform ranges only the ORDER of hands matters, plus ties/blockers). Paper point.
+- `river_cfr.py --ranges realistic`: hand-picked ranges (`realistic_weight()`), 542/534 low hands vs
+  352/359 high hands in range. Figures: `figures/river_*_realistic_*`.
+
+## Abstracted full-game solver (`full_game.py`) — RUNNING OVERNIGHT
+Started 2026-11-17 22:44 as detached Windows processes (10 h each, lowball + high).
+External-sampling MCCFR; preflop = 169 exact hand classes; flop/turn/river = 10 hand-strength buckets
+(imperfect recall). ~570 iterations/s, ~64k information sets. Checkpoints every 20 min to
+`results/full_{low,high}_policy.pkl`; progress in `results/full_{low,high}_run.log`.
+Lookup tables cached in `cache/tables.npz` (gitignored, rebuilt automatically, ~20 s); verified 0
+mismatches vs `evaluator.py`. Early sanity: lowball SB folds AA/KK/AKs, raises 72o.
+
+TODO next: `derive_ranges.py` — for a fixed board, each of the 1,081 hands' probability of following
+the line SB raise/BB call, then check-bet-call on flop and turn (pot = 20, matches the river solver).
+River ranges differ by seat, so `RiverGame` needs separate w0 (BB) and w1 (SB).
+
 ## Next steps
 1. **Stage 3: river subgames** (numpy, vectorized). Proposed: pot 20, bet 4, bet + one raise,
    ranges = all 1,081 non-board hands. Board A (dry) 2c 4d 7s 9h Kc; Board B (wet) 3s 4s 5d 8s Qh.
