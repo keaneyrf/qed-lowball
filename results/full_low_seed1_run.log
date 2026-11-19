@@ -1,0 +1,62 @@
+[low] buckets=10, samples=128, running 10.00 h
+[low]   20.1 min  iter     63762  (53/s)  infosets   64820  preflop change nan
+    SB opens  72o: f0.01 c0.48 r0.52 | 75o: f0.00 c0.88 r0.12 | 32o: f0.00 c0.31 r0.69 | T8o: f0.22 c0.57 r0.20 | AA: f0.99 c0.01 r0.01 | KK: f0.66 c0.02 r0.31 | AKs: f0.99 c0.01 r0.01 | Q7o: f0.86 c0.06 r0.08
+[low]   40.0 min  iter    643204  (268/s)  infosets   64967  preflop change 0.1434
+    SB opens  72o: f0.00 c0.27 r0.73 | 75o: f0.00 c0.47 r0.53 | 32o: f0.00 c0.27 r0.73 | T8o: f0.02 c0.92 r0.06 | AA: f1.00 c0.00 r0.00 | KK: f0.97 c0.00 r0.03 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.09 c0.82 r0.09
+[low]   60.0 min  iter   1346649  (374/s)  infosets   64975  preflop change 0.0421
+    SB opens  72o: f0.00 c0.15 r0.85 | 75o: f0.00 c0.75 r0.25 | 32o: f0.00 c0.24 r0.76 | T8o: f0.01 c0.96 r0.03 | AA: f1.00 c0.00 r0.00 | KK: f0.98 c0.00 r0.01 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.04 c0.91 r0.05
+[low]   80.0 min  iter   2067123  (431/s)  infosets   64979  preflop change 0.0265
+    SB opens  72o: f0.00 c0.10 r0.90 | 75o: f0.00 c0.84 r0.16 | 32o: f0.00 c0.22 r0.78 | T8o: f0.01 c0.97 r0.02 | AA: f1.00 c0.00 r0.00 | KK: f0.99 c0.00 r0.01 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.03 c0.94 r0.03
+[low]  100.0 min  iter   2792916  (465/s)  infosets   64982  preflop change 0.0140
+    SB opens  72o: f0.00 c0.07 r0.93 | 75o: f0.00 c0.88 r0.12 | 32o: f0.00 c0.27 r0.73 | T8o: f0.01 c0.98 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f0.99 c0.00 r0.01 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.02 c0.96 r0.02
+[low]  120.0 min  iter   3529118  (490/s)  infosets   64983  preflop change 0.0112
+    SB opens  72o: f0.00 c0.07 r0.93 | 75o: f0.00 c0.90 r0.10 | 32o: f0.00 c0.31 r0.69 | T8o: f0.00 c0.99 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f0.99 c0.00 r0.01 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.02 c0.97 r0.02
+[low]  140.0 min  iter   4255854  (507/s)  infosets   64983  preflop change 0.0080
+    SB opens  72o: f0.00 c0.06 r0.94 | 75o: f0.00 c0.92 r0.08 | 32o: f0.00 c0.41 r0.59 | T8o: f0.00 c0.99 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f0.99 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.97 r0.01
+[low]  160.0 min  iter   4981696  (519/s)  infosets   64984  preflop change 0.0067
+    SB opens  72o: f0.00 c0.07 r0.93 | 75o: f0.00 c0.93 r0.07 | 32o: f0.00 c0.49 r0.51 | T8o: f0.00 c0.99 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.98 r0.01
+[low]  180.0 min  iter   5704789  (528/s)  infosets   64984  preflop change 0.0048
+    SB opens  72o: f0.00 c0.08 r0.92 | 75o: f0.00 c0.94 r0.06 | 32o: f0.00 c0.56 r0.44 | T8o: f0.00 c0.99 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.98 r0.01
+[low]  200.0 min  iter   6435280  (536/s)  infosets   64988  preflop change 0.0044
+    SB opens  72o: f0.00 c0.14 r0.86 | 75o: f0.00 c0.95 r0.05 | 32o: f0.00 c0.61 r0.39 | T8o: f0.00 c0.99 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.98 r0.01
+[low]  220.0 min  iter   7161777  (543/s)  infosets   64989  preflop change 0.0042
+    SB opens  72o: f0.00 c0.19 r0.81 | 75o: f0.00 c0.95 r0.05 | 32o: f0.00 c0.63 r0.37 | T8o: f0.00 c0.99 r0.01 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.98 r0.01
+[low]  240.0 min  iter   7890484  (548/s)  infosets   64990  preflop change 0.0036
+    SB opens  72o: f0.00 c0.22 r0.77 | 75o: f0.00 c0.96 r0.04 | 32o: f0.00 c0.66 r0.34 | T8o: f0.00 c0.99 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.98 r0.01
+[low]  260.0 min  iter   8617769  (552/s)  infosets   64990  preflop change 0.0033
+    SB opens  72o: f0.00 c0.24 r0.76 | 75o: f0.00 c0.96 r0.04 | 32o: f0.00 c0.69 r0.31 | T8o: f0.00 c0.99 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.99 r0.01
+[low]  280.0 min  iter   9345546  (556/s)  infosets   64990  preflop change 0.0026
+    SB opens  72o: f0.00 c0.26 r0.74 | 75o: f0.00 c0.96 r0.04 | 32o: f0.00 c0.72 r0.28 | T8o: f0.00 c0.99 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.99 r0.01
+[low]  300.0 min  iter  10069467  (559/s)  infosets   64992  preflop change 0.0024
+    SB opens  72o: f0.00 c0.27 r0.73 | 75o: f0.00 c0.97 r0.03 | 32o: f0.00 c0.74 r0.26 | T8o: f0.00 c0.99 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.99 r0.01
+[low]  320.0 min  iter  10801792  (563/s)  infosets   64994  preflop change 0.0021
+    SB opens  72o: f0.00 c0.29 r0.71 | 75o: f0.00 c0.97 r0.03 | 32o: f0.00 c0.76 r0.24 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.99 r0.01
+[low]  340.0 min  iter  11530335  (565/s)  infosets   64994  preflop change 0.0021
+    SB opens  72o: f0.00 c0.29 r0.71 | 75o: f0.00 c0.97 r0.03 | 32o: f0.00 c0.77 r0.23 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.01 c0.99 r0.01
+[low]  360.0 min  iter  12259814  (568/s)  infosets   64994  preflop change 0.0024
+    SB opens  72o: f0.00 c0.30 r0.70 | 75o: f0.00 c0.97 r0.03 | 32o: f0.00 c0.78 r0.22 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  380.0 min  iter  12989578  (570/s)  infosets   64994  preflop change 0.0024
+    SB opens  72o: f0.00 c0.31 r0.69 | 75o: f0.00 c0.97 r0.03 | 32o: f0.00 c0.80 r0.20 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  400.0 min  iter  13719895  (572/s)  infosets   64994  preflop change 0.0018
+    SB opens  72o: f0.00 c0.33 r0.67 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.81 r0.19 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  420.0 min  iter  14446555  (573/s)  infosets   64995  preflop change 0.0021
+    SB opens  72o: f0.00 c0.35 r0.65 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.82 r0.18 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  440.0 min  iter  15176525  (575/s)  infosets   64995  preflop change 0.0018
+    SB opens  72o: f0.00 c0.37 r0.63 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.83 r0.17 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  460.0 min  iter  15906453  (576/s)  infosets   64995  preflop change 0.0015
+    SB opens  72o: f0.00 c0.39 r0.61 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.83 r0.17 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  480.0 min  iter  16639999  (578/s)  infosets   64995  preflop change 0.0015
+    SB opens  72o: f0.00 c0.40 r0.60 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.84 r0.16 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  500.0 min  iter  17364396  (579/s)  infosets   64997  preflop change 0.0015
+    SB opens  72o: f0.00 c0.41 r0.59 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.85 r0.15 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  520.0 min  iter  18089896  (580/s)  infosets   64997  preflop change 0.0013
+    SB opens  72o: f0.00 c0.41 r0.59 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.85 r0.15 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  540.0 min  iter  18814582  (581/s)  infosets   64998  preflop change 0.0011
+    SB opens  72o: f0.00 c0.42 r0.58 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.86 r0.14 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  560.0 min  iter  19543350  (582/s)  infosets   64999  preflop change 0.0011
+    SB opens  72o: f0.00 c0.43 r0.57 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.86 r0.14 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  580.0 min  iter  20270711  (582/s)  infosets   64999  preflop change 0.0013
+    SB opens  72o: f0.00 c0.44 r0.56 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.87 r0.13 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+[low]  600.0 min  iter  21003264  (583/s)  infosets   64999  preflop change 0.0011
+    SB opens  72o: f0.00 c0.46 r0.54 | 75o: f0.00 c0.98 r0.02 | 32o: f0.00 c0.87 r0.13 | T8o: f0.00 c1.00 r0.00 | AA: f1.00 c0.00 r0.00 | KK: f1.00 c0.00 r0.00 | AKs: f1.00 c0.00 r0.00 | Q7o: f0.00 c0.99 r0.00
+Saved results/full_low_seed1_policy.pkl

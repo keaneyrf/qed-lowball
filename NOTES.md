@@ -77,6 +77,19 @@ Figures: `figures/river_{dry,wet}_solver_{low,high}_strategy.png`. Strategy summ
 reach-weighted (hands actually held at each spot); unreached spots are omitted.
 Caveat: everything from the full game is for the ABSTRACTED game.
 
+## Final runs (2026-11-18) — all done
+- River, 5 boards (dry, wet, paired, broadway, flush), solver ranges, cap 2 and cap 4.
+  BB value low / high (cap 2): dry -0.50/+2.87, wet -0.55/+1.35, paired -0.57/+4.59,
+  broadway -0.58/+8.90, flush -0.84/+1.88. Cap 4 changes values by <= 0.06. Exploitability <= 0.05% pot.
+- Leduc 100k iters: low P1 -0.05505 (expl 0.0013); high P1 -0.08618 (expl 0.0028; published -0.0856).
+- evaluate_full.py, 20,000 hands/match (bb/100, +/- 95% CI):
+  low solver: vs call +50±4, vs raise +32±7, vs random +47±4, vs itself -3±4, vs high solver +59±5.
+  high solver: vs call +56±7, vs raise +47±11, vs random +80±5, vs itself -1±7, vs low solver +123±5.
+- Seed 1 (10 h each) vs seed 0, combo-weighted preflop aggregates:
+  low SB open f/c/r .19/.65/.16 vs .20/.67/.13; high .19/.05/.76 vs .19/.06/.75.
+  BB vs raise and BB after limp agree within ~1.5 points. Individual info sets differ more
+  (median max-prob gap 0.04 preflop, 0.26 river): aggregates are stable, fine details are noisy.
+
 ## Next steps
 1. Stage 3 code + runs are done (see above). Remaining: interpret the strategy plots for the paper.
 2. Stage 4: analysis + proof that no relabeling turns lowball hold'em into regular hold'em.

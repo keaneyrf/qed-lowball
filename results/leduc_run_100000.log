@@ -1,0 +1,126 @@
+[low] iter       1  P1 value -0.07812  exploitability 2.430208  (0s)
+[low] iter       2  P1 value -0.12585  exploitability 2.385721  (0s)
+[low] iter       3  P1 value -0.02697  exploitability 2.287777  (0s)
+[low] iter       4  P1 value -0.12520  exploitability 1.896068  (0s)
+[low] iter       6  P1 value -0.31309  exploitability 1.533618  (0s)
+[low] iter       7  P1 value -0.30936  exploitability 1.394773  (0s)
+[low] iter      10  P1 value -0.22851  exploitability 0.969019  (0s)
+[low] iter      13  P1 value -0.15462  exploitability 0.774827  (0s)
+[low] iter      18  P1 value -0.09518  exploitability 0.555349  (0s)
+[low] iter      24  P1 value -0.07108  exploitability 0.449509  (1s)
+[low] iter      32  P1 value -0.05583  exploitability 0.329018  (1s)
+[low] iter      42  P1 value -0.05167  exploitability 0.255065  (1s)
+[low] iter      56  P1 value -0.04780  exploitability 0.197794  (1s)
+[low] iter      75  P1 value -0.04995  exploitability 0.164100  (1s)
+[low] iter     100  P1 value -0.05158  exploitability 0.119391  (2s)
+[low] iter     133  P1 value -0.04846  exploitability 0.102093  (2s)
+[low] iter     178  P1 value -0.05068  exploitability 0.080148  (3s)
+[low] iter     237  P1 value -0.05071  exploitability 0.066359  (3s)
+[low] iter     316  P1 value -0.05094  exploitability 0.051862  (4s)
+[low] iter     422  P1 value -0.05044  exploitability 0.041979  (6s)
+[low] iter     562  P1 value -0.05145  exploitability 0.032249  (8s)
+[low] iter     750  P1 value -0.05354  exploitability 0.023768  (10s)
+[low] iter    1000  P1 value -0.05441  exploitability 0.022485  (13s)
+[low] iter    1334  P1 value -0.05469  exploitability 0.017757  (18s)
+[low] iter    1778  P1 value -0.05461  exploitability 0.014553  (24s)
+[low] iter    2371  P1 value -0.05488  exploitability 0.011792  (33s)
+[low] iter    3162  P1 value -0.05532  exploitability 0.009188  (44s)
+[low] iter    4217  P1 value -0.05505  exploitability 0.008734  (59s)
+[low] iter    5623  P1 value -0.05485  exploitability 0.006861  (79s)
+[low] iter    7499  P1 value -0.05507  exploitability 0.005242  (471s)
+[low] iter   10000  P1 value -0.05498  exploitability 0.004932  (1252s)
+[low] iter   13335  P1 value -0.05512  exploitability 0.004340  (1456s)
+[low] iter   17783  P1 value -0.05500  exploitability 0.003500  (1513s)
+[low] iter   23714  P1 value -0.05504  exploitability 0.002825  (1589s)
+[low] iter   31623  P1 value -0.05503  exploitability 0.002486  (1690s)
+[low] iter   42170  P1 value -0.05507  exploitability 0.002072  (1825s)
+[low] iter   56234  P1 value -0.05511  exploitability 0.001840  (2005s)
+[low] iter   74989  P1 value -0.05510  exploitability 0.001519  (2247s)
+[low] iter  100000  P1 value -0.05505  exploitability 0.001309  (2570s)
+[low] information sets: 288
+
+[low] final P1 value -0.05505, exploitability 0.001309
+  Round 1 average strategy (action: probability):
+    P1 J:       k=0.71  b=0.29
+    P1 K:       k=0.91  b=0.09
+    P1 Q:       k=0.94  b=0.06
+    P2 J:b      f=0.00  c=0.02  r=0.98
+    P2 J:k      k=0.22  b=0.78
+    P2 K:b      f=1.00  c=0.00  r=0.00
+    P2 K:k      k=0.77  b=0.23
+    P2 Q:b      f=0.85  c=0.02  r=0.13
+    P2 Q:k      k=0.88  b=0.12
+    P1 J:br     f=0.00  c=1.00
+    P1 J:kb     f=0.00  c=0.22  r=0.78
+    P1 K:br     f=0.00  c=1.00
+    P1 K:kb     f=1.00  c=0.00  r=0.00
+    P1 Q:br     f=0.00  c=1.00
+    P1 Q:kb     f=0.75  c=0.21  r=0.04
+    P2 J:kbr    f=0.00  c=1.00
+    P2 K:kbr    f=0.00  c=1.00
+    P2 Q:kbr    f=0.00  c=1.00
+
+[high] iter       1  P1 value -0.07812  exploitability 2.373611  (0s)
+[high] iter       2  P1 value -0.35749  exploitability 2.300971  (0s)
+[high] iter       3  P1 value +0.00916  exploitability 2.096989  (0s)
+[high] iter       4  P1 value +0.04668  exploitability 1.768566  (0s)
+[high] iter       6  P1 value +0.03786  exploitability 1.310952  (0s)
+[high] iter       7  P1 value +0.02070  exploitability 1.177321  (0s)
+[high] iter      10  P1 value -0.03676  exploitability 0.927019  (0s)
+[high] iter      13  P1 value -0.07662  exploitability 0.774512  (0s)
+[high] iter      18  P1 value -0.09139  exploitability 0.637136  (0s)
+[high] iter      24  P1 value -0.11520  exploitability 0.488551  (0s)
+[high] iter      32  P1 value -0.12582  exploitability 0.354721  (1s)
+[high] iter      42  P1 value -0.12967  exploitability 0.304965  (1s)
+[high] iter      56  P1 value -0.12144  exploitability 0.273807  (1s)
+[high] iter      75  P1 value -0.10280  exploitability 0.229934  (1s)
+[high] iter     100  P1 value -0.09161  exploitability 0.173034  (2s)
+[high] iter     133  P1 value -0.08915  exploitability 0.131445  (2s)
+[high] iter     178  P1 value -0.08740  exploitability 0.109628  (3s)
+[high] iter     237  P1 value -0.08741  exploitability 0.089659  (3s)
+[high] iter     316  P1 value -0.08872  exploitability 0.083257  (4s)
+[high] iter     422  P1 value -0.08906  exploitability 0.064847  (6s)
+[high] iter     562  P1 value -0.09025  exploitability 0.055152  (8s)
+[high] iter     750  P1 value -0.09006  exploitability 0.045307  (10s)
+[high] iter    1000  P1 value -0.09121  exploitability 0.039813  (13s)
+[high] iter    1334  P1 value -0.09038  exploitability 0.032677  (18s)
+[high] iter    1778  P1 value -0.08988  exploitability 0.028287  (24s)
+[high] iter    2371  P1 value -0.08878  exploitability 0.022425  (31s)
+[high] iter    3162  P1 value -0.08817  exploitability 0.020477  (42s)
+[high] iter    4217  P1 value -0.08781  exploitability 0.016455  (56s)
+[high] iter    5623  P1 value -0.08768  exploitability 0.013723  (74s)
+[high] iter    7499  P1 value -0.08726  exploitability 0.012518  (98s)
+[high] iter   10000  P1 value -0.08729  exploitability 0.009874  (130s)
+[high] iter   13335  P1 value -0.08708  exploitability 0.008732  (173s)
+[high] iter   17783  P1 value -0.08701  exploitability 0.007718  (231s)
+[high] iter   23714  P1 value -0.08695  exploitability 0.006437  (308s)
+[high] iter   31623  P1 value -0.08673  exploitability 0.005530  (410s)
+[high] iter   42170  P1 value -0.08661  exploitability 0.004517  (547s)
+[high] iter   56234  P1 value -0.08638  exploitability 0.004037  (728s)
+[high] iter   74989  P1 value -0.08630  exploitability 0.003492  (971s)
+[high] iter  100000  P1 value -0.08618  exploitability 0.002841  (1294s)
+[high] information sets: 288
+
+[high] final P1 value -0.08618, exploitability 0.002841
+  (published value of standard Leduc for player 1: about -0.0856)
+  Round 1 average strategy (action: probability):
+    P1 J:       k=0.92  b=0.08
+    P1 K:       k=0.24  b=0.76
+    P1 Q:       k=0.27  b=0.73
+    P2 J:b      f=0.82  c=0.13  r=0.05
+    P2 J:k      k=0.71  b=0.29
+    P2 K:b      f=0.00  c=0.42  r=0.58
+    P2 K:k      k=0.00  b=1.00
+    P2 Q:b      f=0.00  c=0.63  r=0.37
+    P2 Q:k      k=0.15  b=0.85
+    P1 J:br     f=0.00  c=1.00
+    P1 J:kb     f=0.94  c=0.04  r=0.02
+    P1 K:br     f=0.00  c=1.00
+    P1 K:kb     f=0.00  c=0.34  r=0.66
+    P1 Q:br     f=0.00  c=1.00
+    P1 Q:kb     f=0.00  c=0.86  r=0.14
+    P2 J:kbr    f=0.00  c=1.00
+    P2 K:kbr    f=0.00  c=1.00
+    P2 Q:kbr    f=0.00  c=1.00
+
+Saved figures/leduc_exploitability.png

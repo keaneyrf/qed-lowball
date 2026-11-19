@@ -1,0 +1,6 @@
+Game: high; hero = high-solver; 20000 hands per match
+  vs always-call bot          +1.120 +/- 0.135 chips/hand   (+56 +/- 7 bb/100)
+  vs always-raise bot         +0.950 +/- 0.228 chips/hand   (+47 +/- 11 bb/100)
+  vs random bot               +1.600 +/- 0.110 chips/hand   (+80 +/- 5 bb/100)
+  vs itself (high-solver)     -0.022 +/- 0.139 chips/hand   (-1 +/- 7 bb/100)
+  vs the low-poker solver     +2.460 +/- 0.096 chips/hand   (+123 +/- 5 bb/100)
