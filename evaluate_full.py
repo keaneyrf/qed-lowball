@@ -1,22 +1,9 @@
 """
-Sanity check for the abstracted full-game strategy (full_game.py).
+Plays the full-game strategy against simple bots, itself and the other game's solver.
+Written with the assistance of Claude Code (Anthropic).
 
-Written with help from Claude (Anthropic).
-
-The full game is far too big to compute exact exploitability, so instead we PLAY
-the solver's strategy against simple opponents over many simulated hands and
-measure how much it wins. A real equilibrium strategy should:
-  - beat bots that ignore their cards (always call / always raise / random);
-  - break about even against a copy of itself (seats alternate every hand);
-  - beat the OTHER game's solver at its own game (e.g. the high-poker strategy
-    should lose badly when made to play lowball), which shows the strategies are
-    specific to the ranking, not generic poker.
-
-Results are in chips per hand and in big blinds per 100 hands (bb/100, the usual
-poker unit; the big blind is 2 chips). The +/- is a 95% confidence interval.
-
-USAGE
-  python evaluate_full.py --game low --hands 20000
+Results are in bb/100 with 95% confidence intervals; seats alternate every hand.
+Usage: python evaluate_full.py --game low --hands 20000
 """
 import argparse
 import pickle
@@ -28,8 +15,7 @@ from full_game import build_tables, eval7, hand_strength, preflop_class, SIZES, 
 
 
 class SolverAgent:
-    """Plays a saved full-game strategy. It computes its buckets with its OWN rule's
-    hand strength (so a high-poker solver 'thinks' in high-poker terms)."""
+    """Plays a saved full-game strategy, bucketing hands by its own rule."""
 
     def __init__(self, rule, tables, rng, tag=""):
         with open(f"results/full_{rule}{'_' + tag if tag else ''}_policy.pkl", "rb") as f:
@@ -69,7 +55,7 @@ class BotAgent:
             return "c"
         if self.name == "always-raise":
             return "r" if "r" in acts else "c"
-        return py.choice(acts)                                  # random
+        return py.choice(acts)
 
 
 def play_hand(agents, game_table, py):

@@ -1,34 +1,10 @@
 """
-Stage 3: CFR on RIVER SUBGAMES of heads-up limit deuce-to-seven hold'em.
+Stage 3: vectorized CFR on hold'em river subgames (all 1,081 hands updated at once).
+Written with the assistance of Claude Code (Anthropic).
 
-Credit: same CFR idea as kuhn_cfr.py / leduc_cfr.py (after Neller & Lanctot 2013),
-rewritten with numpy so that all 1,081 possible hands are updated at once.
-Written with help from Claude (Anthropic).
-
-THE SUBGAME
-  The five board cards are fixed and face up. Each player holds 2 private cards.
-  Both players have already put pot/2 in. One betting round with bet size 4 and a
-  cap of `max_bets` bets (2 = a bet and one raise). Player 1 acts first.
-  Starting ranges: every 2-card hand that doesn't use a board card (47 choose 2 =
-  1,081 hands each), all equally likely; the two hands can't share a card.
-
-WHY NUMPY ("vectorized" CFR)
-  On the river, a player's information set is just (their hand, the betting so far).
-  So at each betting spot we store a strategy for EVERY hand as a table of shape
-  (1081 hands, number of actions). One walk down the betting tree updates all 1,081
-  hands at once. The showdown is a 1081 x 1081 table W where
-      W[i, j] = +1 if hand i beats hand j, -1 if it loses, 0 for a tie or if the
-                two hands share a card (that deal is impossible).
-
-COUNTERFACTUAL VALUE (what the vectors mean)
-  v0[i] = expected chips for player 1 holding hand i, summed over player 2's hands j
-          weighted by how likely player 2 is to hold j AND play to this spot.
-  That is exactly the "counterfactual" value CFR uses for regrets.
-
-USAGE
-  python river_cfr.py --board "2c 4d 7s 9h Kc" --name dry --iters 10000
-  python river_cfr.py --board "3s 4s 5d 8s Qh" --name wet --rule low
-  python river_cfr.py --name dry --ranges realistic --iters 20000
+W[i, j] = +1 if hand i beats hand j, -1 if it loses, 0 for a tie or a shared card.
+Player 1 (index 0) is the big blind and acts first.
+Usage: python river_cfr.py --name wet --ranges solver --iters 20000
 """
 import argparse
 import json
@@ -54,15 +30,7 @@ def card_str(c):
 
 
 def realistic_weight(hand, rule):
-    """
-    Hand-picked 'realistic' starting range: how likely a player is to still hold
-    this hand on the river (1 = always, 0.5 = half the time, 0 = folded earlier).
-      lowball: unpaired hands with both cards 9 or lower -> 1;
-               unpaired, one card T or J and the other 8 or lower -> 0.5.
-      high:    pocket pairs, any ace, or two cards T or higher -> 1;
-               K with an 8+, or Q with a 9+ -> 0.5.
-    (A later stage replaces these with ranges produced by a full-game solver.)
-    """
+    """Hand-picked starting range weight (1, 0.5 or 0); replaced later by solver ranges."""
     r1, r2 = sorted((hand[0] // 4, hand[1] // 4), reverse=True)   # 0 = deuce ... 12 = ace
     nine, ten, jack, queen, king, ace = 7, 8, 9, 10, 11, 12
     if rule == "low":
@@ -89,8 +57,8 @@ class RiverGame:
         self.hands = list(combinations(deck, 2))
         n = self.n = len(self.hands)
 
-        # Starting range weights. w0 = player 1 (big blind), w1 = player 2 (small blind).
-        if weights is not None:                       # e.g. ranges from the full-game solver
+        # Starting ranges: w0 = player 1 (big blind), w1 = player 2 (small blind).
+        if weights is not None:
             self.w0, self.w1 = (np.asarray(x, dtype=float) for x in weights)
         elif ranges == "uniform":
             self.w0 = self.w1 = np.ones(n)
@@ -98,14 +66,14 @@ class RiverGame:
             self.w0 = self.w1 = np.array([realistic_weight(h, rule) for h in self.hands])
         self.w = (self.w0 + self.w1) / 2              # combined, for plotting only
 
-        # Which pairs of hands can both be dealt (no shared card)?
+        # valid[i, j] = 1 if hands i and j share no card.
         onehot = np.zeros((n, 52))
         for i, (a, b) in enumerate(self.hands):
             onehot[i, a] = onehot[i, b] = 1
         self.valid = (onehot @ onehot.T == 0).astype(float)
         self.total_deals = self.w0 @ self.valid @ self.w1
 
-        # Hand strength: a number where BIGGER = BETTER under this rule.
+        # score: bigger = better under this rule.
         if rule == "low":
             vals = [low_value(list(h) + self.board) for h in self.hands]
             order = sorted(set(vals))                     # best low first
@@ -118,15 +86,14 @@ class RiverGame:
         self.score = score
         self.W = np.sign(score[:, None] - score[None, :]) * self.valid
 
-        # Percentile of each hand's strength within the (weighted) ranges
-        # (0 = worst, 1 = best), for plots. Hands outside both ranges get NaN.
+        # Strength percentile within the ranges (0 = worst, 1 = best), for plots.
         self.percentile = np.full(n, np.nan)
         inr = np.where(self.w > 0)[0]
         order_idx = inr[np.argsort(score[inr], kind="stable")]
         cum = np.cumsum(self.w[order_idx])
         self.percentile[order_idx] = (cum - self.w[order_idx] / 2) / cum[-1]
 
-    # ------------------------------------------------ betting rules (same as Leduc)
+    # ------------------------------------------------ betting rules
     def legal_actions(self, h):
         if h and h[-1] in "br":
             bets = h.count("b") + h.count("r")
@@ -146,7 +113,7 @@ class RiverGame:
         return new
 
     def histories(self):
-        """Every betting spot where someone has to act, e.g. '', 'k', 'kb', 'b', 'br'."""
+        """Every betting spot where someone acts, e.g. '', 'k', 'kb', 'b', 'br'."""
         out = []
 
         def walk(h):
@@ -186,11 +153,8 @@ class RiverCFR:
         return out
 
     def walk(self, h, contrib, r0, r1, policy=None):
-        """
-        Returns (v0, v1): counterfactual values for every hand of each player.
-        If policy is None this is a training pass (uses and updates the current
-        strategy); otherwise it just evaluates `policy`.
-        """
+        """Returns counterfactual values (v0, v1) for every hand of each player.
+        With policy=None this is a training pass; otherwise it evaluates `policy`."""
         g = self.g
         if h and h[-1] == "f":
             folder = (len(h) - 1) % 2
@@ -223,7 +187,7 @@ class RiverCFR:
 
     def iterate(self):
         self.update_strategies()
-        g = self.g                        # starting ranges = starting reach probabilities
+        g = self.g
         self.walk("", [g.pot / 2] * 2, g.w0, g.w1)
 
     # ------------------------------------------------ measuring
@@ -265,8 +229,7 @@ class RiverCFR:
 # ---------------------------------------------------------------- reporting
 
 def reach(game, policy, h, seat):
-    """How likely each hand of `seat` is to be held at spot h: starting range
-    times that seat's own action probabilities along the way."""
+    """Weight of each hand of `seat` at spot h (starting range x own action probabilities)."""
     r = (game.w0 if seat == 0 else game.w1).copy()
     for k, a in enumerate(h):
         if k % 2 == seat:
@@ -275,23 +238,18 @@ def reach(game, policy, h, seat):
 
 
 def summarize(game, policy, bins=10):
-    """
-    Average action frequencies by hand-strength decile at each betting spot,
-    using the hands the acting player ACTUALLY holds there (reach-weighted).
-    Deciles are within that player's own range at that spot. Spots that are
-    essentially never reached are left out (their strategy is meaningless).
-    """
+    """Reach-weighted action frequencies by hand-strength bin at each reached betting spot."""
     rows = {}
     for h in policy:
         p = len(h) % 2
         own, opp = reach(game, policy, h, p), reach(game, policy, h, 1 - p)
         start_opp = (game.w1 if p == 0 else game.w0).sum()
         if own.sum() < 1e-6 or opp.sum() < 1e-3 * start_opp:
-            continue                                     # never reached
+            continue
         idx = np.where(own > 0)[0]
         idx = idx[np.argsort(game.score[idx], kind="stable")]
         cum = np.cumsum(own[idx])
-        pct = (cum - own[idx] / 2) / cum[-1]             # weighted percentile, 0 = worst
+        pct = (cum - own[idx] / 2) / cum[-1]
         acts = game.legal_actions(h)
         table = []
         for b in range(bins):
@@ -387,7 +345,7 @@ def run(board, name, rule, iters, pot, bet, max_bets, ranges="uniform"):
         d = np.load(f"results/ranges_{name}_solver_{rule}.npz")   # from derive_ranges.py
         weights = (d["w0"], d["w1"])
         if "pot" in d:
-            pot = float(d["pot"])                                # pot implied by the line
+            pot = float(d["pot"])
     game = RiverGame(board, rule, pot, bet, max_bets, ranges, weights)
     if ranges != "uniform":
         name = f"{name}_{ranges}"

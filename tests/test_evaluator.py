@@ -1,6 +1,6 @@
 """
-Unit tests for evaluator.py. Run from the project folder with:
-    python -m unittest -v
+Tests for evaluator.py. Written with the assistance of Claude Code (Anthropic).
+Run from the project folder: python -m unittest -v
 """
 import random
 import unittest

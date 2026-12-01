@@ -1,31 +1,12 @@
 """
-Stage 2: CFR on a Leduc-style LOWBALL game (and on standard Leduc, to validate).
+Stage 2: CFR on Leduc poker with lowball and standard (high) showdown rules.
+Written with the assistance of Claude Code (Anthropic).
+Same CFR structure as kuhn_cfr.py; Leduc poker is from Southey et al. (2005).
 
-Credit: same CFR structure as kuhn_cfr.py (after Neller & Lanctot 2013), extended
-to two betting rounds and a chance node. Written with help from Claude (Anthropic).
-Leduc hold'em was introduced by Southey et al. (2005).
-
-THE GAME
-  Deck: J J Q Q K K (three ranks, two of each). Each player antes 1.
-  Round 1: each player gets 1 private card; betting, bet/raise size 2.
-  Round 2: 1 public card is turned face up; betting, bet/raise size 4.
-  At most 2 bets per round (a bet and one raise). Player 1 acts first each round.
-  Actions: k = check, b = bet, f = fold, c = call, r = raise.
-
-  Showdown, rule "low" (this project):  pairing the public card LOSES;
-      otherwise the LOWER card wins (J is the lowest rank in this deck); same rank splits.
-  Showdown, rule "high" (standard Leduc): pairing the public card WINS;
-      otherwise the higher card wins; same rank splits.
-  (Only one player can pair the board: there are just two cards of each rank.)
-
-SIZE
-  Suits never matter, so an information set is (my rank, public rank, betting so far).
-  Round 1: 3 ranks x 6 betting spots = 18. Round 2: 3 x 3 x 5 ways round 1 can end
-  x 6 betting spots = 270. Total 288 information sets.
-
-USAGE
-  python leduc_cfr.py                 # both rules, 1000 iterations
-  python leduc_cfr.py --iters 10000 --rule low
+Deck J J Q Q K K, ante 1, bets of 2 then 4, at most 2 bets per round.
+Lowball rule: pairing the public card loses, otherwise the lower card wins.
+Actions: k = check, b = bet, f = fold, c = call, r = raise.
+Usage: python leduc_cfr.py --iters 100000 --rule both
 """
 import argparse
 import json
@@ -116,11 +97,7 @@ class LeducCFR:
         self.nodes = {}
 
     def cfr(self, cards, pub, h1, h2, contrib, reach, chance):
-        """
-        Returns the expected value FOR PLAYER 1 (index 0) from this point.
-        reach[p] = probability player p played to get here; chance = probability
-        that the cards came out this way.
-        """
+        """Returns player 1's expected value. reach[p] = player p's reach probability."""
         rnd = 0 if pub is None else 1
         seq = h1 if rnd == 0 else h2
 
@@ -146,7 +123,6 @@ class LeducCFR:
             node = self.nodes[key] = Node(len(actions))
         strat = node.strategy
 
-        # Strategy averaging, weighted by this player's own reach.
         for i in range(node.n):
             node.strategy_sum[i] += reach[player] * strat[i]
 
@@ -161,8 +137,7 @@ class LeducCFR:
                 values.append(self.cfr(cards, pub, h1, h2 + a, new_contrib, new_reach, chance))
         node_value = sum(s * v for s, v in zip(strat, values))
 
-        # Regret, from the acting player's point of view, weighted by the
-        # probability that the OPPONENT and CHANCE brought us here.
+        # Regret, weighted by the opponent's and chance's reach.
         sign = 1 if player == 0 else -1
         cf_reach = reach[1 - player] * chance
         for i in range(node.n):
@@ -206,13 +181,8 @@ def expected_value(policy, rule):
 
 
 def best_response_value(policy, me, rule):
-    """
-    Value a PERFECT opponent ('me') gets against `policy`, knowing it exactly.
-    'me' sees only their own card, the public card and the betting, so at each of
-    their information sets they pick ONE action, the best one on average over
-    the opponent cards still possible. We carry those possibilities as a
-    weights dict {opponent card: probability they hold it AND played to here}.
-    """
+    """Value a best response in seat `me` gets against `policy`.
+    opp_w maps each possible opponent card to the probability it is held and reached here."""
     def br(my_card, pub, h1, h2, contrib, opp_w):
         rnd = 0 if pub is None else 1
         seq = h1 if rnd == 0 else h2
@@ -261,7 +231,7 @@ def best_response_value(policy, me, rule):
 
 
 def exploitability(policy, rule):
-    """Average over both seats of what a best response wins. 0 at a Nash equilibrium."""
+    """Average best-response value over both seats (0 at a Nash equilibrium)."""
     return (best_response_value(policy, 0, rule) + best_response_value(policy, 1, rule)) / 2
 
 

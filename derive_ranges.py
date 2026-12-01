@@ -1,32 +1,11 @@
 """
-Turn the full-game solver's strategy into RIVER STARTING RANGES for river_cfr.py.
+Turns the full-game strategy into river starting ranges for river_cfr.py.
+Written with the assistance of Claude Code (Anthropic).
 
-Written with help from Claude (Anthropic).
-
-Step 1: find the betting line to study. By default we simulate thousands of
-hands with the full-game strategy and take the MOST COMMON way the betting goes
-(preflop, flop, turn) among hands that reach the river. Lowball and high poker
-are played very differently, so each game gets its own most common line (e.g.
-in lowball the small blind mostly limps; in high poker it mostly raises).
-A line is written like the solver's histories: "rc/crc/crc/" means
-    preflop: small blind raises (r), big blind calls (c)
-    flop:    big blind checks (c), small blind bets (r), big blind calls (c)
-    turn:    same as the flop.
-(f = fold, c = check/call, r = bet/raise; "/" ends a betting round.)
-
-Step 2: fix the five board cards. For each of the 1,081 possible hands, multiply
-the probabilities that the full-game strategy takes each of THAT player's actions
-on the line. That product is how likely the player is to arrive at the river
-holding that hand along this line, i.e. their range. (The opponent's actions are
-fixed by the line, so they don't change the weights.)
-
-The full-game solver saw only a hand-strength BUCKET after the flop, estimated by
-random sampling, so for each street we draw the bucket many times the same way
-the solver did and average.
-
-USAGE
-  python derive_ranges.py --name wet                     # both rules, most common lines
-  python derive_ranges.py --name dry --rule low --line "cc/cc/cc/"
+A line such as "cc/cc/cc/" lists each street's actions (f = fold, c = check/call,
+r = bet/raise). A hand's weight is the product of the probabilities of its own
+actions on the most common line.
+Usage: python derive_ranges.py --name wet
 """
 import argparse
 import pickle
@@ -52,8 +31,7 @@ def legal(c, p, bets):
 
 
 def replay(line):
-    """Walk a line; return each seat's decisions [(street, history, legal acts, action)]
-    and the pot when the river starts."""
+    """Each seat's decisions on a line, and the pot when the river starts."""
     steps = {0: [], 1: []}
     c, hist = [2, 1], ""
     for street, rnd in enumerate(line.split("/")[:3]):
@@ -75,7 +53,7 @@ def replay(line):
 
 
 def most_common_lines(rule, hands=20000, seed=1, top=5):
-    """Simulate hands with the full-game strategy; count the lines that reach the river."""
+    """Simulates hands and counts the lines that reach the river."""
     saved = load(rule)
     policy, th, S = saved["policy"], saved["thresholds"], saved["samples"]
     table = build_tables()[rule]
@@ -131,7 +109,7 @@ def derive(board_text, rule, line, draws=32, seed=0):
     def prob(street, bucket, hist, acts, a):
         nonlocal missing
         p = policy.get((street, bucket, hist))
-        if p is None:                        # never visited in training: treat as uniform
+        if p is None:                        # unvisited in training: uniform
             missing += 1
             return 1.0 / len(acts)
         return p[acts.index(a)]
@@ -145,12 +123,12 @@ def derive(board_text, rule, line, draws=32, seed=0):
                 here = [s for s in steps[seat] if s[0] == street]
                 if not here:
                     continue
-                if street == 0:              # preflop bucket is exact: the 169-class name
+                if street == 0:
                     b = preflop_class(hole)
                     for _, hist, acts, a in here:
                         w *= prob(0, b, hist, acts, a)
                     continue
-                total = 0.0                  # same bucket for the whole street; average draws
+                total = 0.0                  # buckets are sampled, so average several draws
                 for _ in range(draws):
                     hs = hand_strength(hole, board[:2 + street], table, S, rng)
                     b = int(np.searchsorted(th[street], hs))

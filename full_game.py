@@ -1,39 +1,12 @@
 """
-Stage 3b: an ABSTRACTED solve of the FULL game: heads-up limit hold'em, preflop to
-river, under lowball 2-7 ranking (or high ranking, for comparison).
+Stage 4: external-sampling Monte Carlo CFR on an abstracted version of the full game.
+Written with the assistance of Claude Code (Anthropic).
+The sampling method is from Lanctot et al. (2009).
 
-Credit: CFR idea after Neller & Lanctot (2013); the sampling variant ("external-
-sampling Monte Carlo CFR") is from Lanctot et al., "Monte Carlo Sampling for Regret
-Minimization in Extensive Games" (NIPS 2009); hand-strength bucketing follows the
-approach used for limit hold'em by Zinkevich et al. (2007) and Johanson (2007).
-Written with help from Claude (Anthropic).
-
-RULES (fixed limit)
-  Seat 0 = big blind (posts 2, acts FIRST after the flop, = "P1" in river_cfr.py).
-  Seat 1 = small blind / button (posts 1, acts first PREFLOP).
-  Bet/raise size: 2 preflop and on the flop, 4 on the turn and river.
-  At most 4 bets per round (preflop the big blind counts as the first bet).
-  Actions: f = fold, c = check/call, r = bet/raise.
-
-WHY ABSTRACTION
-  The real game has 3.19 x 10^14 information sets: far too many to store, let alone
-  solve on a PC. So the solver doesn't see exact cards after the flop. It sees:
-    - preflop: the exact starting-hand class (169 classes such as "72o", "AKs"),
-      which loses nothing;
-    - flop/turn/river: a BUCKET 0..B-1 of "hand strength" = estimated probability of
-      beating a random opponent hand by showdown (higher bucket = stronger).
-  Information set = (street, my bucket on this street, betting so far). Remembering
-  only the current bucket ("imperfect recall") keeps the game small.
-
-WHY SAMPLING (Monte Carlo CFR)
-  Each iteration deals ONE random set of cards and, for the "traverser", tries every
-  action at their own decision points but follows just one sampled action for the
-  opponent. Each iteration is cheap; over millions of iterations the average
-  strategy still converges (for the abstract game).
-
-USAGE
-  python full_game.py --rule low --hours 10        # run overnight
-  python full_game.py --rule low --minutes 2       # quick test
+Seat 0 = big blind, seat 1 = small blind. Bets 2/2/4/4, at most 4 bets per round.
+Actions: f = fold, c = check/call, r = bet/raise.
+Abstraction: 169 preflop classes; 10 hand-strength buckets on later streets.
+Usage: python full_game.py --rule low --hours 10
 """
 import argparse
 import os
@@ -59,11 +32,7 @@ COMBOS7 = np.array(list(combinations(range(7), 5)))     # the 21 ways to pick 5 
 
 
 def build_tables():
-    """
-    One-time precomputation: a strength number for every one of the 2,598,960
-    five-card hands, indexed by the 'combinatorial number system'. BIGGER = BETTER
-    under the given rule. Takes ~30 s, then it's cached in cache/tables.npz.
-    """
+    """Strength of all 2,598,960 five-card hands (bigger = better), cached in cache/tables.npz."""
     if os.path.exists(TABLE_PATH):
         d = np.load(TABLE_PATH)
         return {"low": d["low"], "high": d["high"]}
@@ -86,17 +55,14 @@ def build_tables():
 
 
 def eval7(cards7, table):
-    """Strength of each row of 7 cards (any order): best of its 21 five-card hands."""
+    """Strength of each row of 7 cards (best of its 21 five-card hands)."""
     c = np.sort(cards7, axis=1)[:, COMBOS7]                       # (M, 21, 5)
     idx = sum(BIN[c[..., k], k + 1] for k in range(5))           # (M, 21)
     return table[idx].max(axis=1)
 
 
 def hand_strength(hole, board, table, samples, rng):
-    """
-    Estimated probability that `hole` beats a random opponent hand by the river
-    (ties count half), averaging over `samples` random opponent hands + runouts.
-    """
+    """Estimated chance `hole` beats a random hand by the river (ties count half)."""
     dead = set(hole) | set(board)
     live = np.array([c for c in range(52) if c not in dead])
     need = 2 + (5 - len(board))
@@ -112,7 +78,7 @@ def hand_strength(hole, board, table, samples, rng):
 
 
 def preflop_class(hole):
-    """'72o', 'AKs', 'QQ' ... (169 classes; suits only matter as suited/offsuit)."""
+    """'72o', 'AKs', 'QQ' ... (169 classes)."""
     (r1, s1), (r2, s2) = sorted(((c // 4, c % 4) for c in hole), reverse=True)
     if r1 == r2:
         return RANKS[r1] * 2
@@ -132,8 +98,7 @@ class FullGameMCCFR:
         self.thresholds = self.make_thresholds()
 
     def make_thresholds(self, n=3000):
-        """Bucket boundaries = quantiles of hand strength on random deals, so each
-        bucket holds about the same share of hands on each street."""
+        """Bucket boundaries: hand-strength quantiles, so buckets are about equal size."""
         th = {}
         for street, k in ((1, 3), (2, 4), (3, 5)):
             hs = []
@@ -227,7 +192,7 @@ class FullGameMCCFR:
 
 
 def preflop_report(policy, hands=("72o", "75o", "32o", "T8o", "AA", "KK", "AKs", "Q7o")):
-    """Small-blind first action at the start: fold / call / raise probabilities."""
+    """Small blind's opening fold / call / raise probabilities."""
     lines = []
     for h in hands:
         p = policy.get((0, h, ""))
